@@ -3,20 +3,26 @@
 
 using namespace std;
 
+// Construtor padrao inicializando tudo zerado/vazio
 Conteudo::Conteudo() {
     nome = "";
     tipo = Tipo::OUTROS;
     genero = Genero::OUTROS;
     anoLancamento = 0;
     numVisualizacoes = 0;
+    somaEstrelas = 0.0;
+    totalAvaliacoes = 0;
 }
 
+// Construtor completo para quando ja temos todos os dados
 Conteudo::Conteudo(string nome, Tipo tipo, Genero genero, int anoLancamento) {
     this->nome = nome;
     this->tipo = tipo;
     this->genero = genero;
     this->anoLancamento = anoLancamento;
     this->numVisualizacoes = 0;
+    this->somaEstrelas = 0.0;
+    this->totalAvaliacoes = 0;
 }
 
 string Conteudo::getNome() const {
@@ -31,6 +37,7 @@ Tipo Conteudo::getTipo() const {
     return tipo;
 }
 
+// Traduz o enum para texto puro na interface
 string Conteudo::getTipoString() const {
     switch (tipo) {
         case Tipo::FILME:        return "Filme";
@@ -49,6 +56,7 @@ Genero Conteudo::getGenero() const {
     return genero;
 }
 
+// Traduz o enum para texto puro na interface
 string Conteudo::getGeneroString() const {
     switch (genero) {
         case Genero::ACAO:              return "Acao";
@@ -82,4 +90,22 @@ void Conteudo::setNumVisualizacoes(int views) {
 
 void Conteudo::incrementarVisualizacao() {
     numVisualizacoes++;
+}
+
+// Computa a nova nota validando se esta no intervalo correto
+void Conteudo::avaliarConteudo(double estrelas) {
+    if (estrelas >= 1.0 && estrelas <= 5.0) {
+        somaEstrelas += estrelas;
+        totalAvaliacoes++;
+    }
+}
+
+// Calcula a media das estrelas evitando a divisao por zero
+double Conteudo::getMediaEstrelas() const {
+    if (totalAvaliacoes == 0) return 0.0;
+    return somaEstrelas / totalAvaliacoes;
+}
+
+int Conteudo::getTotalAvaliacoes() const {
+    return totalAvaliacoes;
 }

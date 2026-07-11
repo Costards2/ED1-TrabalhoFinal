@@ -27,6 +27,8 @@ private:
     Genero genero;
     int anoLancamento;
     int numVisualizacoes;
+    double somaEstrelas;     
+    int totalAvaliacoes;     
 
 public:
     Conteudo();
@@ -50,6 +52,10 @@ public:
     void setNumVisualizacoes(int views);
     
     void incrementarVisualizacao();
+
+    void avaliarConteudo(double estrelas); 
+    double getMediaEstrelas() const;       
+    int getTotalAvaliacoes() const;
 };
 
-#endif 
+#endif // CONTEUDO_HPP
