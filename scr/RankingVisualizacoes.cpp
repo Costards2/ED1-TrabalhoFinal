@@ -1,4 +1,5 @@
-#include "RankingVisualizacoes.hpp"
+#include "../includes/RankingVisualizacoes.hpp"
+#include "../includes/NodoDuplo.hpp"
 #include <iostream>
 
 using namespace std;

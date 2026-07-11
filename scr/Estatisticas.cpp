@@ -1,16 +1,22 @@
-#include "Estatisticas.hpp"
+#include "../includes/Estatisticas.hpp"
+#include "../includes/ListaCatalogo.hpp"
 #include <iostream>
 
 using namespace std;
+
+// Definição das constantes de texto que saíram do .hpp para evitar definições múltiplas
+const string nomesTipos[5] = {"Filme", "Serie", "Documentario", "Anime", "Outros"};
+const string nomesGeneros[6] = {"Acao", "Comedia", "Drama", "Terror", "Ficcao Cientifica", "Outros"};
 
 // Calcula os extremos (maior/menor acumulado de visualizacoes) por categoria
 void Estatisticas::calcularMaisEMenosRecomendados(ListaCatalogo& catalogo) {
     int viewsPorTipo[5] = {0, 0, 0, 0, 0};
     int viewsPorGenero[6] = {0, 0, 0, 0, 0, 0};
 
+    // Ajustado de Nodo* para Nodo* para casar com a sua estrutura
     Nodo* atual = catalogo.getCabeca();
 
-    //isso aqui faz com que cada posição do array que representa um tipo/genero armazene as variaveis, pois antes estava com varios switchs and case para cada tipo depois somando numa variavel
+    // Cada posição do array mapeia diretamente o valor da Enum convertida para int
     while (atual != nullptr) {
         viewsPorTipo[static_cast<int>(atual->dado.getTipo())] += atual->dado.getNumVisualizacoes();
         viewsPorGenero[static_cast<int>(atual->dado.getGenero())] += atual->dado.getNumVisualizacoes();
@@ -42,7 +48,7 @@ void Estatisticas::encontrarMaisAssistidoPorTipo(ListaCatalogo& catalogo){
     Nodo* atual = catalogo.getCabeca();
     while (atual != nullptr) {
         int idxTipo = static_cast<int>(atual->dado.getTipo());
-        //percorre a lista salvando os mais assistidos e comparando com o salvos para atualizar os mais assitidos caso necessário
+        
         if (maisAssistidoTipo[idxTipo] == nullptr || atual->dado.getNumVisualizacoes() > maisAssistidoTipo[idxTipo]->dado.getNumVisualizacoes()) {
             maisAssistidoTipo[idxTipo] = atual;
         }
@@ -52,7 +58,7 @@ void Estatisticas::encontrarMaisAssistidoPorTipo(ListaCatalogo& catalogo){
     cout << "• Titulo mais assistido por TIPO:" << endl;
     for (int i = 0; i < 5; i++) {
         if (maisAssistidoTipo[i] != nullptr && maisAssistidoTipo[i]->dado.getNumVisualizacoes() > 0) {
-            cout << "  - " << nomesTipos[i] << ": " << maisAssistidoTipo[i]->dado.getNome() 
+            cout << "   - " << nomesTipos[i] << ": " << maisAssistidoTipo[i]->dado.getNome() 
                  << " (" << maisAssistidoTipo[i]->dado.getNumVisualizacoes() << " views)" << endl;
         }
     }
@@ -74,7 +80,7 @@ void Estatisticas::encontrarMaisAssistidoPorGenero(ListaCatalogo& catalogo){
     cout << "• Titulo mais assistido por GENERO:" << endl;
     for (int i = 0; i < 6; i++) {
         if (maisAssistidoGenero[i] != nullptr && maisAssistidoGenero[i]->dado.getNumVisualizacoes() > 0) {
-            cout << "  - " << nomesGeneros[i] << ": " << maisAssistidoGenero[i]->dado.getNome() 
+            cout << "   - " << nomesGeneros[i] << ": " << maisAssistidoGenero[i]->dado.getNome() 
                  << " (" << maisAssistidoGenero[i]->dado.getNumVisualizacoes() << " views)" << endl;
         }
     }
@@ -88,12 +94,12 @@ void Estatisticas::listarTitulosNuncaSelecionados(ListaCatalogo& catalogo){
     
     while (atual != nullptr) {
         if (atual->dado.getNumVisualizacoes() == 0) {
-            cout << "  - [" << atual->dado.getTipoString() << "] " << atual->dado.getNome() << endl;
+            cout << "   - [" << atual->dado.getTipoString() << "] " << atual->dado.getNome() << endl;
             existeNuncaSelecionado = true;
         }
         atual = atual->proximo;
     }
-    if (!existeNuncaSelecionado) cout << "  - Nenhum. Todos os titulos ja foram assistidos!" << endl;
+    if (!existeNuncaSelecionado) cout << "   - Nenhum. Todos os titulos ja foram assistidos!" << endl;
 }
 
 // Sumariza a atividade macro da plataforma

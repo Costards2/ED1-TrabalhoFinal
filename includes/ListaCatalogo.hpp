@@ -23,7 +23,7 @@ public:
     void inserirConteudo(Conteudo c);
     bool removerConteudo(std::string nome);
     void listarCatalogo() const;
-    Nodo* getCabeca() const; 
+    Nodo* getCabeca() const; // Getter necessario 
 };
 
 #endif // LISTACATALOGO_HPP

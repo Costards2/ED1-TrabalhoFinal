@@ -1,4 +1,5 @@
-#include "RankingEstrelas.hpp"
+#include "../includes/RankingEstrelas.hpp"
+#include "../includes/NodoDuplo.hpp"
 #include <iostream>
 #include <iomanip>
 

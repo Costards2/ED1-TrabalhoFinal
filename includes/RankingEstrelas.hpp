@@ -2,7 +2,9 @@
 #define RANKINGESTRELAS_HPP
 
 #include "Conteudo.hpp"
-#include "NodoDuplo.hpp"
+
+// Forward Declaration substituindo o #include "NodoDuplo.hpp"
+class NodoDuplo; 
 
 #define LIMITE_RANKING_NOTAS 5
 
@@ -10,7 +12,6 @@ class RankingEstrelas {
 private:
     NodoDuplo* cabeca;
     int tamanho;
-
     void removerUltimo();
 
 public:
