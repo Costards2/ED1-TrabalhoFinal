@@ -3,7 +3,6 @@
 
 #include "Conteudo.hpp"
 
-// Elemento individual da lista simplesmente encadeada ordenada
 class Nodo {
 public:
     Conteudo dado;
@@ -24,7 +23,7 @@ public:
     void inserirConteudo(Conteudo c);
     bool removerConteudo(std::string nome);
     void listarCatalogo() const;
-    Nodo* getCabeca() const; // Getter necessario para o Pedro e a Miris integrarem as classes
+    Nodo* getCabeca() const; 
 };
 
 #endif // LISTACATALOGO_HPP
