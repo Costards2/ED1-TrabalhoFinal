@@ -3,12 +3,6 @@
 
 using namespace std;
 
-NodoDuplo::NodoDuplo(Conteudo c) {
-    dado = c;
-    anterior = nullptr;
-    proximo = nullptr;
-}
-
 RankingVisualizacoes::RankingVisualizacoes() {
     cabeca = nullptr;
     tamanho = 0;
@@ -111,7 +105,7 @@ void RankingVisualizacoes::registrarVisualizacao(Conteudo c) {
     }
 }
 
-// Lógica visual do carrossel interativo. Move o ponteiro de acordo com a tecla capturada
+// Lógica visual do carrossel interativo. 
 void RankingVisualizacoes::imprimirCarrossel(NodoDuplo*& noAtual, char direcao) const {
     if (cabeca == nullptr) {
         cout << "Ranking vazio." << endl;

@@ -11,7 +11,7 @@ Conteudo::Conteudo() {
     anoLancamento = 0;
     numVisualizacoes = 0;
     somaEstrelas = 0.0;
-    totalAvaliacoes = 0;
+    totalAvaliacoes = numVisualizacoes;
 }
 
 // Construtor completo para quando ja temos todos os dados
@@ -22,7 +22,7 @@ Conteudo::Conteudo(string nome, Tipo tipo, Genero genero, int anoLancamento) {
     this->anoLancamento = anoLancamento;
     this->numVisualizacoes = 0;
     this->somaEstrelas = 0.0;
-    this->totalAvaliacoes = 0;
+    this->totalAvaliacoes = numVisualizacoes;
 }
 
 string Conteudo::getNome() const {
@@ -92,7 +92,7 @@ void Conteudo::incrementarVisualizacao() {
     numVisualizacoes++;
 }
 
-// Computa a nova nota validando se esta no intervalo correto
+// Computa a nota em estrelas
 void Conteudo::avaliarConteudo(double estrelas) {
     if (estrelas >= 1.0 && estrelas <= 5.0) {
         somaEstrelas += estrelas;
@@ -100,7 +100,7 @@ void Conteudo::avaliarConteudo(double estrelas) {
     }
 }
 
-// Calcula a media das estrelas evitando a divisao por zero
+// Calcula a media das estrelas
 double Conteudo::getMediaEstrelas() const {
     if (totalAvaliacoes == 0) return 0.0;
     return somaEstrelas / totalAvaliacoes;

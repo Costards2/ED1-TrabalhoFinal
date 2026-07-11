@@ -2,19 +2,10 @@
 #define RANKINGVISUALIZACOES_HPP
 
 #include "Conteudo.hpp"
+#include "NodoDuplo.hpp"
 
 // Define a quantidade maxima de itens exibidos no carrossel (Top 5, Top 10...)
 #define LIMITE_RANKING 5
-
-// Nodo Duplo adaptado para permitir navegacao de ida e volta (Esquerda/Direita)
-class NodoDuplo {
-public:
-    Conteudo dado;
-    NodoDuplo* anterior;
-    NodoDuplo* proximo;
-
-    NodoDuplo(Conteudo c);
-};
 
 class RankingVisualizacoes {
 private:
