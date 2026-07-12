@@ -12,7 +12,7 @@ const string nomesGeneros[6] = {"Acao", "Comedia", "Drama", "Terror", "Ficcao Ci
 /**
  * Calcula e exibe o Tipo e o Gênero com maior e menor volume acumulado de visualizações.
  */
-void Estatisticas::calcularMaisEMenosRecomendados(ListaCatalogo& catalogo) {
+void Estatisticas::calcularMaisEMenosRecomendados(Lista& catalogo) {
     // Vetores contadores inicializados com zero para acumular as visualizações por categoria
     int viewsPorTipo[5] = {0, 0, 0, 0, 0};
     int viewsPorGenero[6] = {0, 0, 0, 0, 0, 0};
@@ -54,7 +54,7 @@ void Estatisticas::calcularMaisEMenosRecomendados(ListaCatalogo& catalogo) {
 /**
  * Identifica o título individual mais assistido dentro de cada Tipo de conteúdo.
  */
-void Estatisticas::encontrarMaisAssistidoPorTipo(ListaCatalogo& catalogo){
+void Estatisticas::encontrarMaisAssistidoPorTipo(Lista& catalogo){
     // Vetor de ponteiros para armazenar o endereço do Nodo que contém o campeão de views de cada Tipo
     Nodo* maisAssistidoTipo[5] = {nullptr, nullptr, nullptr, nullptr, nullptr};
 
@@ -85,7 +85,7 @@ void Estatisticas::encontrarMaisAssistidoPorTipo(ListaCatalogo& catalogo){
 /**
  * Identifica o título individual mais assistido dentro de cada Gênero do catálogo.
  */
-void Estatisticas::encontrarMaisAssistidoPorGenero(ListaCatalogo& catalogo){
+void Estatisticas::encontrarMaisAssistidoPorGenero(Lista& catalogo){
     // Vetor de ponteiros para armazenar o endereço do Nodo que contém o campeão de views de cada Gênero
     Nodo* maisAssistidoGenero[6] = {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr};
 
@@ -116,7 +116,7 @@ void Estatisticas::encontrarMaisAssistidoPorGenero(ListaCatalogo& catalogo){
 /**
  * Percorre toda a estrutura filtrando e exibindo apenas os conteúdos com contador de visualizações igual a zero.
  */
-void Estatisticas::listarTitulosNuncaSelecionados(ListaCatalogo& catalogo){
+void Estatisticas::listarTitulosNuncaSelecionados(Lista& catalogo){
     cout << "• Titulos nunca selecionados:" << endl;
     bool existeNuncaSelecionado = false; // Flag de controle para verificar se a lista não está totalmente vazia
     Nodo* atual = catalogo.getCabeca();
@@ -137,7 +137,7 @@ void Estatisticas::listarTitulosNuncaSelecionados(ListaCatalogo& catalogo){
 /**
  * Realiza uma somatória simples de todas as visualizações ativas na plataforma para gerar o volume macro de tráfego.
  */
-void Estatisticas::exibirTotaisGerais(ListaCatalogo& catalogo){
+void Estatisticas::exibirTotaisGerais(Lista& catalogo){
     int totalVisualizacoesPlataforma = 0;
     Nodo* atual = catalogo.getCabeca();
     
@@ -154,7 +154,7 @@ void Estatisticas::exibirTotaisGerais(ListaCatalogo& catalogo){
 /**
  *Gere o relatório completo
  */
-void Estatisticas::gerarRelatorioGeral(ListaCatalogo& catalogo){
+void Estatisticas::gerarRelatorioGeral(Lista& catalogo){
     // Validação de segurança (Guard Clause): Evita processar ponteiros nulos ou listas vazias
     if (catalogo.getCabeca() == nullptr) {
         cout << "Nenhum dado disponivel no catalogo para gerar estatisticas." << endl;

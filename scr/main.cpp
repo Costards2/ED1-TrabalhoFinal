@@ -20,7 +20,7 @@ void cadastrar_filme();
 void carregar_dados_iniciais(); 
 
 Arvore quiz;
-ListaCatalogo catalogo;
+Lista catalogo;
 Estatisticas geradorEstatisticas; 
 
 int main(){
@@ -87,10 +87,10 @@ bool validar_adm() {
     char senha[20];
     
     // Tenta abrir o arquivo binário em modo de leitura
-    adm = fopen("cadastro_adms.bin", "rb");
+    adm = fopen("data/cadastro_adms.bin", "rb");
     if (adm == NULL) {
         // Se o arquivo não existir, abre em modo de escrita para registrar a primeira senha mestre
-        adm = fopen("cadastro_adms.bin", "wb");
+        adm = fopen("data/cadastro_adms.bin", "wb");
         if (adm == NULL) { cout << "Problema para criar arquivo"; exit(1); }
         else {
             cout << "\t\t-- Registrando adm --\nSenha: "; cin >> senha;
@@ -99,7 +99,7 @@ bool validar_adm() {
             fclose(adm); system("pause"); return true;
         }
     } else {
-        // Se o arquivo já existir, lê a senha salva em disco e compara com o input do console
+        // Se o arquivo já existir, lê a senha salva em memoria e compara com o input do console
         cout << "\t\t-- Verificando ADM --\nSenha: "; cin >> senha;
         fread(&senha_adm, sizeof(senha_adm), 1, adm);
         fclose(adm);

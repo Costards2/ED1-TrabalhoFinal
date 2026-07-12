@@ -14,14 +14,14 @@ Nodo::Nodo(Conteudo c) {
 /**
  * Construtor da Lista.
  */
-ListaCatalogo::ListaCatalogo() {
+Lista::Lista() {
     cabeca = nullptr;
 }
 
 /**
  * Destrutor da Lista.
  */
-ListaCatalogo::~ListaCatalogo() {
+Lista::~Lista() {
     Nodo* atual = cabeca;
     while (atual != nullptr) {
         // Guarda a referência do próximo antes de destruir o nó atual
@@ -34,7 +34,7 @@ ListaCatalogo::~ListaCatalogo() {
 /**
  * Insere um novo conteúdo mantendo a ordenação alfabética crescente (A-Z).
  */
-void ListaCatalogo::inserirConteudo(Conteudo c) {
+void Lista::inserirConteudo(Conteudo c) {
     Nodo* novoNodo = new Nodo(c);
     
     // A lista está vazia OU o novo elemento deve se tornar a nova cabeça (ordem alfabética)
@@ -60,7 +60,7 @@ void ListaCatalogo::inserirConteudo(Conteudo c) {
  * Remove um conteúdo do catálogo buscando pelo nome exato.
  * Reajusta os ponteiros vizinhos para manter a integridade da corrente da lista e libera a memória.
  */
-bool ListaCatalogo::removerConteudo(string nome) {
+bool Lista::removerConteudo(string nome) {
     // Validação inicial (Guard Clause): Se a lista estiver vazia, não há o que remover
     if (cabeca == nullptr) return false;
     
@@ -93,7 +93,7 @@ bool ListaCatalogo::removerConteudo(string nome) {
  * Exibe na tela todos os elementos presentes no catálogo atual.
  * Utiliza um ponteiro iterador local para não perder a referência do início da lista.
  */
-void ListaCatalogo::listarCatalogo() const {
+void Lista::listarCatalogo() const {
     if (cabeca == nullptr) {
         cout << "Catalogo vazio." << endl;
         return;
@@ -116,6 +116,6 @@ void ListaCatalogo::listarCatalogo() const {
 /**
  * Getter publico da cabeça
  */
-Nodo* ListaCatalogo::getCabeca() const {
+Nodo* Lista::getCabeca() const {
     return cabeca;
 }

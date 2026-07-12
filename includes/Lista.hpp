@@ -11,13 +11,13 @@ public:
     Nodo(Conteudo c);
 };
 
-class ListaCatalogo {
+class Lista {
 private:
     Nodo* cabeca; 
 
 public:
-    ListaCatalogo();
-    ~ListaCatalogo(); 
+    Lista();
+    ~Lista(); 
 
     void inserirConteudo(Conteudo c);
     bool removerConteudo(std::string nome);

@@ -3,16 +3,16 @@
 
 #include <string>
 
-class ListaCatalogo;
+class Lista;
 
 class Estatisticas {
 public:
-    void calcularMaisEMenosRecomendados(ListaCatalogo& catalogo);
-    void encontrarMaisAssistidoPorTipo(ListaCatalogo& catalogo);
-    void encontrarMaisAssistidoPorGenero(ListaCatalogo& catalogo);
-    void listarTitulosNuncaSelecionados(ListaCatalogo& catalogo);
-    void exibirTotaisGerais(ListaCatalogo& catalogo);
-    void gerarRelatorioGeral(ListaCatalogo& catalogo);
+    void calcularMaisEMenosRecomendados(Lista& catalogo);
+    void encontrarMaisAssistidoPorTipo(Lista& catalogo);
+    void encontrarMaisAssistidoPorGenero(Lista& catalogo);
+    void listarTitulosNuncaSelecionados(Lista& catalogo);
+    void exibirTotaisGerais(Lista& catalogo);
+    void gerarRelatorioGeral(Lista& catalogo);
 };
 
 #endif // ESTATISTICAS_HPP
