@@ -22,7 +22,7 @@ void cadastrar_filme();
 void carregar_dados_iniciais(); // Protótipo da carga de arquivos
 
 // Instâncias globais das estruturas do sistema
-//Arvore quiz;
+Arvore quiz;
 ListaCatalogo catalogo;
 Estatisticas geradorEstatisticas; // Objeto global de estatísticas adicionado
 
@@ -170,7 +170,7 @@ void menu_user() {
                 break;
                 
             case 2:
-                // Aqui entrará a lógica dos carrosséis das vitrines virtuais
+                //
                 system("pause");
                 break;
                 
