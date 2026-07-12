@@ -8,17 +8,16 @@ public:
     Conteudo dado;
     Nodo* proximo;
 
-    // Construtor inline fixando o ponteiro proximo como nulo por seguranca
     Nodo(Conteudo c);
 };
 
 class ListaCatalogo {
 private:
-    Nodo* cabeca; // Ponteiro para o inicio da nossa lista de catalogo
+    Nodo* cabeca; 
 
 public:
     ListaCatalogo();
-    ~ListaCatalogo(); // Destrutor obrigatorio para limpar os nodos da memoria
+    ~ListaCatalogo(); 
 
     void inserirConteudo(Conteudo c);
     bool removerConteudo(std::string nome);

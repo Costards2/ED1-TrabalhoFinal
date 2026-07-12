@@ -1,70 +1,49 @@
+#include "../includes/Arvore.hpp"
 #include <iostream>
-#include <fstream>
-#include <string>
 #include <ctype.h>
 
 using namespace std;
 
-class nodo{
-    public:
-    string tipo;
-    string texto;
-    nodo *nao, *sim;
-};
-
-class Arvore{
-    public:
-    nodo * raiz;
-
-    // Metodos
-
-    Lista percorrer(nodo *raiz);
-
-    void criar(ifstream arq);
-};
-
-nodo* Arvore::criar(ifstream arq){
-
-    //checa pra ver se o arq abriu realmente
-    if(!arq.is_open()) return nullptr;
-
-    string tipo;
-
-    //checa se o arquivo ta terminou
-    if(!getline(arq, tipo, ';'))return nullptr;
-    
-    // checa se é um nó ou folha()
-    if(tipo == "null") return nullptr;
-
-    //criando um novo nó
-    nodo* novo = new nodo();
-
-    novo->tipo = tipo[0];
-    getline(arq, novo->pergunta);
-
-    novo->nao = criar();
-    novo->sim = criar();
-
+// Construtor explícito adicionado para sanar o erro de linker
+Arvore::Arvore() {
+    raiz = nullptr;
 }
 
-Lista Arvore::percorrer(nodo *raiz){
+nodo* Arvore::criar(ifstream& arq) {
+    if (!arq.is_open()) return nullptr;
 
+    string tipo;
+
+    if (!getline(arq, tipo, ';')) return nullptr;
+    if (tipo == "null") return nullptr;
+
+    nodo* novo = new nodo();
+    novo->tipo = tipo[0];
+    
+    getline(arq, novo->texto); 
+
+    // Chamadas recursivas corretas passando a referência do arquivo
+    novo->nao = criar(arq);
+    novo->sim = criar(arq);
+
+    return novo; 
+}
+
+ListaCatalogo Arvore::percorrer(nodo* raiz) {
     system("cls");
     char op;
-    cout << "----Montando suas preferencias-----" << endl << endl;
-    cout << "N - Nao"<< endl;
-    cout << "S - Sim"<< endl << endl;
+    cout << "----Montando suas preferencias-----\n\n"
+         << "N - Nao\n"
+         << "S - Sim\n\n"
+         << "--Resposta: ";
 
-    //percorre arvore de acordo com escolhas do usuario
-    while(raiz->tipo == 'P'){
-        
-        //até chegar a folha com as informações
+    while (raiz != nullptr && raiz->tipo == "P") {
         cout << raiz->texto << endl;
         cin >> op;
         if (islower(op))
-            op =toupper(op);
+            op = toupper(op);
 
-        switch(op){
+        switch (op) {
             case 'N':
                 raiz = raiz->nao;
                 break;
@@ -75,9 +54,10 @@ Lista Arvore::percorrer(nodo *raiz){
                 cout << "Por favor responda 'N' ou 'S'" << endl;
                 system("pause");
                 break;
-
         }
     }
 
-    //aq eu chamaria um metodo que monte a lista, passando as informações do texto da folha e retornaria ela
+    ListaCatalogo listaFiltrada;
+    // Aqui você chamará o método que monta a lista filtrada usando o raiz->texto da folha
+    return listaFiltrada; 
 }

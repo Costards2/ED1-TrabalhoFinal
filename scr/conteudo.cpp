@@ -1,9 +1,11 @@
-#include "Conteudo.hpp"
+#include "../includes/Conteudo.hpp"
 #include <iostream>
 
 using namespace std;
 
-// Construtor padrao inicializando tudo zerado/vazio
+/**
+ * Construtor vazio
+ */
 Conteudo::Conteudo() {
     nome = "";
     tipo = Tipo::OUTROS;
@@ -11,10 +13,12 @@ Conteudo::Conteudo() {
     anoLancamento = 0;
     numVisualizacoes = 0;
     somaEstrelas = 0.0;
-    totalAvaliacoes = numVisualizacoes;
+    totalAvaliacoes = 0;
 }
 
-// Construtor completo para quando ja temos todos os dados
+/**
+ * Construtor
+ */
 Conteudo::Conteudo(string nome, Tipo tipo, Genero genero, int anoLancamento) {
     this->nome = nome;
     this->tipo = tipo;
@@ -22,8 +26,23 @@ Conteudo::Conteudo(string nome, Tipo tipo, Genero genero, int anoLancamento) {
     this->anoLancamento = anoLancamento;
     this->numVisualizacoes = 0;
     this->somaEstrelas = 0.0;
-    this->totalAvaliacoes = numVisualizacoes;
+    this->totalAvaliacoes = 0;
 }
+
+/**
+ * Construtor usado para persistencia de arquivos
+ */
+Conteudo::Conteudo(string nome, Tipo tipo, Genero genero, int anoLancamento, int numVisualizacoes, double somaEstrelas, int totalAvaliacoes) {
+    this->nome = nome;
+    this->tipo = tipo;
+    this->genero = genero;
+    this->anoLancamento = anoLancamento;
+    this->numVisualizacoes = numVisualizacoes;
+    this->somaEstrelas = somaEstrelas;
+    this->totalAvaliacoes = totalAvaliacoes;
+}
+
+// ---- MÉTODOS DE ACESSO (GETTERS E SETTERS) DO ATRIBUTO 'NOME' ----
 
 string Conteudo::getNome() const {
     return nome;
@@ -33,11 +52,15 @@ void Conteudo::setNome(const string& novoNome) {
     nome = novoNome;
 }
 
+// ---- MÉTODOS DE ACESSO E CONVERSÃO DO ATRIBUTO 'TIPO' ----
+
 Tipo Conteudo::getTipo() const {
     return tipo;
 }
 
-// Traduz o enum para texto puro na interface
+/**
+ * Traduz a constante abstrata do Enum (Tipo) para uma string em formato de texto legível.
+ */
 string Conteudo::getTipoString() const {
     switch (tipo) {
         case Tipo::FILME:        return "Filme";
@@ -52,11 +75,15 @@ void Conteudo::setTipo(Tipo novoTipo) {
     tipo = novoTipo;
 }
 
+// ---- MÉTODOS DE ACESSO E CONVERSÃO DO ATRIBUTO 'GÊNERO' ----
+
 Genero Conteudo::getGenero() const {
     return genero;
 }
 
-// Traduz o enum para texto puro na interface
+/**
+ * Traduz a constante abstrata do Enum (Gênero) para uma string.
+ */
 string Conteudo::getGeneroString() const {
     switch (genero) {
         case Genero::ACAO:              return "Acao";
@@ -72,6 +99,8 @@ void Conteudo::setGenero(Genero novoGenero) {
     genero = novoGenero;
 }
 
+// ---- MÉTODOS DE ACESSO DO ATRIBUTO 'ANOLANCAMENTO' ----
+
 int Conteudo::getAnoLancamento() const {
     return anoLancamento;
 }
@@ -79,6 +108,8 @@ int Conteudo::getAnoLancamento() const {
 void Conteudo::setAnoLancamento(int ano) {
     anoLancamento = ano;
 }
+
+// ---- MÉTODOS DE CONTROLE DO ENGAJAMENTO (VISUALIZAÇÕES) ----
 
 int Conteudo::getNumVisualizacoes() const {
     return numVisualizacoes;
@@ -88,19 +119,29 @@ void Conteudo::setNumVisualizacoes(int views) {
     numVisualizacoes = views;
 }
 
+/**
+ * Incrementa o contador de acessos do conteúdo em 1 unidade toda vez que ele é assistido.
+ */
 void Conteudo::incrementarVisualizacao() {
     numVisualizacoes++;
 }
 
-// Computa a nota em estrelas
+// ---- MÉTODOS DE CONTROLE DA MÉTRICA DE QUALIDADE (ESTRELAS) ----
+
+/**
+ * Registra o voto de um usuário.
+ * Realiza uma validação robusta para garantir que a nota informada está estritamente entre 1.0 e 5.0.
+ */
 void Conteudo::avaliarConteudo(double estrelas) {
     if (estrelas >= 1.0 && estrelas <= 5.0) {
-        somaEstrelas += estrelas;
-        totalAvaliacoes++;
+        somaEstrelas += estrelas; // Acumula o valor absoluto da nota dada
+        totalAvaliacoes++;        // Registra que mais um voto válido foi computado
     }
 }
 
-// Calcula a media das estrelas
+/**
+ * Calcula dinamicamente a média matemática das notas.
+ */
 double Conteudo::getMediaEstrelas() const {
     if (totalAvaliacoes == 0) return 0.0;
     return somaEstrelas / totalAvaliacoes;
@@ -108,4 +149,8 @@ double Conteudo::getMediaEstrelas() const {
 
 int Conteudo::getTotalAvaliacoes() const {
     return totalAvaliacoes;
+}
+
+double Conteudo::getSomaEstrelas() const {
+    return somaEstrelas;
 }
