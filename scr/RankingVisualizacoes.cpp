@@ -9,7 +9,7 @@ RankingVisualizacoes::RankingVisualizacoes() {
     tamanho = 0;
 }
 
-// Como a lista e circular, o laco usa o tamanho exato para nao cair em loop eterno
+// Como a lista é circular, o laco usa o tamanho exato para nao cair em loop eterno
 RankingVisualizacoes::~RankingVisualizacoes() {
     if (cabeca == nullptr) return;
 
@@ -43,7 +43,7 @@ void RankingVisualizacoes::removerUltimo() {
 void RankingVisualizacoes::registrarVisualizacao(Conteudo c) {
     c.incrementarVisualizacao();
 
-    // Passo 1: Varre a lista circular para ver se o titulo ja esta la dentro
+    // Varre a lista circular para ver se o titulo ja esta la dentro
     if (cabeca != nullptr) {
         NodoDuplo* atual = cabeca;
         for (int i = 0; i < tamanho; i++) {

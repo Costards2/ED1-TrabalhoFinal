@@ -11,10 +11,10 @@ Conteudo::Conteudo() {
     anoLancamento = 0;
     numVisualizacoes = 0;
     somaEstrelas = 0.0;
-    totalAvaliacoes = numVisualizacoes;
+    totalAvaliacoes = 0;
 }
 
-// Construtor completo para quando ja temos todos os dados
+// Construtor completo para quando cadastramos um novo item do menu
 Conteudo::Conteudo(string nome, Tipo tipo, Genero genero, int anoLancamento) {
     this->nome = nome;
     this->tipo = tipo;
@@ -22,7 +22,18 @@ Conteudo::Conteudo(string nome, Tipo tipo, Genero genero, int anoLancamento) {
     this->anoLancamento = anoLancamento;
     this->numVisualizacoes = 0;
     this->somaEstrelas = 0.0;
-    this->totalAvaliacoes = numVisualizacoes;
+    this->totalAvaliacoes = 0;
+}
+
+// Novo construtor completo para carregar os dados persistidos do catalogo.txt
+Conteudo::Conteudo(string nome, Tipo tipo, Genero genero, int anoLancamento, int numVisualizacoes, double somaEstrelas, int totalAvaliacoes) {
+    this->nome = nome;
+    this->tipo = tipo;
+    this->genero = genero;
+    this->anoLancamento = anoLancamento;
+    this->numVisualizacoes = numVisualizacoes;
+    this->somaEstrelas = somaEstrelas;
+    this->totalAvaliacoes = totalAvaliacoes;
 }
 
 string Conteudo::getNome() const {
@@ -108,4 +119,8 @@ double Conteudo::getMediaEstrelas() const {
 
 int Conteudo::getTotalAvaliacoes() const {
     return totalAvaliacoes;
+}
+
+double Conteudo::getSomaEstrelas() const {
+    return somaEstrelas;
 }

@@ -4,25 +4,25 @@
 
 using namespace std;
 
+// Construtor explícito adicionado para sanar o erro de linker
+Arvore::Arvore() {
+    raiz = nullptr;
+}
+
 nodo* Arvore::criar(ifstream& arq) {
-    // Checa pra ver se o arq abriu realmente
     if (!arq.is_open()) return nullptr;
 
     string tipo;
 
-    // Checa se o arquivo terminou
     if (!getline(arq, tipo, ';')) return nullptr;
-    
-    // Checa se é um nó ou folha
     if (tipo == "null") return nullptr;
 
-    // Criando um novo nó
     nodo* novo = new nodo();
     novo->tipo = tipo[0];
     
     getline(arq, novo->texto); 
 
-    // Na recursão, passa o arquivo 'arq' de volta como argumento
+    // Chamadas recursivas corretas passando a referência do arquivo
     novo->nao = criar(arq);
     novo->sim = criar(arq);
 
@@ -37,9 +37,7 @@ ListaCatalogo Arvore::percorrer(nodo* raiz) {
          << "S - Sim\n\n"
          << "--Resposta: ";
 
-    // Percorre a árvore de acordo com as escolhas do usuário
     while (raiz != nullptr && raiz->tipo == "P") {
-        // Até chegar à folha com as informações
         cout << raiz->texto << endl;
         cin >> op;
         if (islower(op))
@@ -59,10 +57,7 @@ ListaCatalogo Arvore::percorrer(nodo* raiz) {
         }
     }
 
-    // Instancia a lista para o retorno não quebrar a assinatura da função
     ListaCatalogo listaFiltrada;
-    
     // Aqui você chamará o método que monta a lista filtrada usando o raiz->texto da folha
-    
     return listaFiltrada; 
 }

@@ -33,6 +33,9 @@ private:
 public:
     Conteudo();
     Conteudo(std::string nome, Tipo tipo, Genero genero, int anoLancamento);
+    
+    // Construtor completo adicionado para carregar dados do arquivo txt
+    Conteudo(std::string nome, Tipo tipo, Genero genero, int anoLancamento, int numVisualizacoes, double somaEstrelas, int totalAvaliacoes);
 
     std::string getNome() const;
     void setNome(const std::string& novoNome);
@@ -56,6 +59,7 @@ public:
     void avaliarConteudo(double estrelas); 
     double getMediaEstrelas() const;       
     int getTotalAvaliacoes() const;
+    double getSomaEstrelas() const;
 };
 
 #endif // CONTEUDO_HPP

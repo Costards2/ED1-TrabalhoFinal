@@ -1,22 +1,19 @@
 #include "../includes/Estatisticas.hpp"
 #include "../includes/ListaCatalogo.hpp"
 #include <iostream>
+#include <iomanip>
 
 using namespace std;
 
-// Definição das constantes de texto que saíram do .hpp para evitar definições múltiplas
 const string nomesTipos[5] = {"Filme", "Serie", "Documentario", "Anime", "Outros"};
 const string nomesGeneros[6] = {"Acao", "Comedia", "Drama", "Terror", "Ficcao Cientifica", "Outros"};
 
-// Calcula os extremos (maior/menor acumulado de visualizacoes) por categoria
 void Estatisticas::calcularMaisEMenosRecomendados(ListaCatalogo& catalogo) {
     int viewsPorTipo[5] = {0, 0, 0, 0, 0};
     int viewsPorGenero[6] = {0, 0, 0, 0, 0, 0};
 
-    // Ajustado de Nodo* para Nodo* para casar com a sua estrutura
     Nodo* atual = catalogo.getCabeca();
 
-    // Cada posição do array mapeia diretamente o valor da Enum convertida para int
     while (atual != nullptr) {
         viewsPorTipo[static_cast<int>(atual->dado.getTipo())] += atual->dado.getNumVisualizacoes();
         viewsPorGenero[static_cast<int>(atual->dado.getGenero())] += atual->dado.getNumVisualizacoes();
@@ -41,7 +38,6 @@ void Estatisticas::calcularMaisEMenosRecomendados(ListaCatalogo& catalogo) {
     cout << "• Genero menos recomendado (views): " << nomesGeneros[idxMenosGenero] << " (" << viewsPorGenero[idxMenosGenero] << " views)" << endl;
 }
 
-// Varre a lista linear procurando o maior pico de views dentro de cada tipo
 void Estatisticas::encontrarMaisAssistidoPorTipo(ListaCatalogo& catalogo){
     Nodo* maisAssistidoTipo[5] = {nullptr, nullptr, nullptr, nullptr, nullptr};
 
@@ -59,12 +55,12 @@ void Estatisticas::encontrarMaisAssistidoPorTipo(ListaCatalogo& catalogo){
     for (int i = 0; i < 5; i++) {
         if (maisAssistidoTipo[i] != nullptr && maisAssistidoTipo[i]->dado.getNumVisualizacoes() > 0) {
             cout << "   - " << nomesTipos[i] << ": " << maisAssistidoTipo[i]->dado.getNome() 
-                 << " (" << maisAssistidoTipo[i]->dado.getNumVisualizacoes() << " views)" << endl;
+                 << " (" << maisAssistidoTipo[i]->dado.getNumVisualizacoes() << " views) - Nota: " 
+                 << fixed << setprecision(1) << maisAssistidoTipo[i]->dado.getMediaEstrelas() << " Estrelas" << endl;
         }
     }
 }
 
-// Varre a lista linear procurando o maior pico de views dentro de cada genero
 void Estatisticas::encontrarMaisAssistidoPorGenero(ListaCatalogo& catalogo){
     Nodo* maisAssistidoGenero[6] = {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr};
 
@@ -81,12 +77,12 @@ void Estatisticas::encontrarMaisAssistidoPorGenero(ListaCatalogo& catalogo){
     for (int i = 0; i < 6; i++) {
         if (maisAssistidoGenero[i] != nullptr && maisAssistidoGenero[i]->dado.getNumVisualizacoes() > 0) {
             cout << "   - " << nomesGeneros[i] << ": " << maisAssistidoGenero[i]->dado.getNome() 
-                 << " (" << maisAssistidoGenero[i]->dado.getNumVisualizacoes() << " views)" << endl;
+                 << " (" << maisAssistidoGenero[i]->dado.getNumVisualizacoes() << " views) - Nota: " 
+                 << fixed << setprecision(1) << maisAssistidoGenero[i]->dado.getMediaEstrelas() << " Estrelas" << endl;
         }
     }
 }
 
-// Filtra e imprime os nodos cujo contador de visualizacao mantem-se zerado
 void Estatisticas::listarTitulosNuncaSelecionados(ListaCatalogo& catalogo){
     cout << "• Titulos nunca selecionados:" << endl;
     bool existeNuncaSelecionado = false;
@@ -94,7 +90,8 @@ void Estatisticas::listarTitulosNuncaSelecionados(ListaCatalogo& catalogo){
     
     while (atual != nullptr) {
         if (atual->dado.getNumVisualizacoes() == 0) {
-            cout << "   - [" << atual->dado.getTipoString() << "] " << atual->dado.getNome() << endl;
+            cout << "   - [" << atual->dado.getTipoString() << "] " << atual->dado.getNome() 
+                 << " | Nota: " << fixed << setprecision(1) << atual->dado.getMediaEstrelas() << " Estrelas (0 avaliacoes)" << endl;
             existeNuncaSelecionado = true;
         }
         atual = atual->proximo;
@@ -102,7 +99,6 @@ void Estatisticas::listarTitulosNuncaSelecionados(ListaCatalogo& catalogo){
     if (!existeNuncaSelecionado) cout << "   - Nenhum. Todos os titulos ja foram assistidos!" << endl;
 }
 
-// Sumariza a atividade macro da plataforma
 void Estatisticas::exibirTotaisGerais(ListaCatalogo& catalogo){
     int totalVisualizacoesPlataforma = 0;
     Nodo* atual = catalogo.getCabeca();
@@ -116,7 +112,6 @@ void Estatisticas::exibirTotaisGerais(ListaCatalogo& catalogo){
     cout << "• Quantidade total de recomendacoes realizadas: " << totalVisualizacoesPlataforma << endl;
 }
 
-// Metodo Fachada (Facade): Concentra e organiza a ordem de exibicao do relatorio
 void Estatisticas::gerarRelatorioGeral(ListaCatalogo& catalogo){
     if (catalogo.getCabeca() == nullptr) {
         cout << "Nenhum dado disponivel no catalogo para gerar estatisticas." << endl;
