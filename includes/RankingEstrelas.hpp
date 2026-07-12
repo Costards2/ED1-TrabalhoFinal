@@ -3,7 +3,6 @@
 
 #include "Conteudo.hpp"
 
-// Forward Declaration substituindo o #include "NodoDuplo.hpp"
 class NodoDuplo; 
 
 #define LIMITE_RANKING_NOTAS 5

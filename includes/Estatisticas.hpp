@@ -3,7 +3,6 @@
 
 #include <string>
 
-// Forward Declaration para evitar loop de inclusão
 class ListaCatalogo;
 
 class Estatisticas {

@@ -3,7 +3,6 @@
 
 #include "Conteudo.hpp"
 
-// Classe utilitaria para listas duplamente encadeadas circulares
 class NodoDuplo {
 public:
     Conteudo dado;

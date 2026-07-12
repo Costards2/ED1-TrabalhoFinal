@@ -29,10 +29,13 @@ int main(){
     return 0;
 }
 
+/**
+ * Menu Principal (Geral).
+ */
 void menu_geral() {
     int op = -1; 
     do {
-        system("cls");
+        system("cls"); // Limpa a tela do console para fins estéticos (Windows)
         cout << "\t\t--- MENU ---\n"
              << "1 - Menu usuario;\n"
              << "2 - Menu adm;\n"
@@ -42,6 +45,7 @@ void menu_geral() {
         switch (op) {
             case 1: menu_user(); break;
             case 2:
+                // Só concede acesso ao menu do ADM caso a validação do arquivo binário retorne verdadeiro
                 if (validar_adm()) menu_adm();
                 else { cout << "Acesso negado\n"; system("pause"); }
                 break;
@@ -51,6 +55,9 @@ void menu_geral() {
     } while (op != 0);
 }
 
+/**
+ * Menu Administrativo.
+ */
 void menu_adm() {
     int op = -1;
     do {
@@ -63,6 +70,7 @@ void menu_adm() {
         cin >> op;
         switch (op) {
             case 1: cadastrar_filme(); break;
+            // Invoca a classe especialista Estatisticas passando a lista atual por referência
             case 2: geradorEstatisticas.gerarRelatorioGeral(catalogo); system("pause"); break;
             case 0: break;
             default: cout << "\n\t\tOpcao invalida. Tente novamente.\n"; system("pause"); break;
@@ -70,29 +78,41 @@ void menu_adm() {
     } while (op != 0); 
 }
 
+/**
+ * Sistema de Autenticação Baseado em Arquivos Binários.
+ */
 bool validar_adm() {
     FILE* adm;
     char senha_adm[20];
     char senha[20];
+    
+    // Tenta abrir o arquivo binário em modo de leitura
     adm = fopen("cadastro_adms.bin", "rb");
     if (adm == NULL) {
+        // Se o arquivo não existir, abre em modo de escrita para registrar a primeira senha mestre
         adm = fopen("cadastro_adms.bin", "wb");
         if (adm == NULL) { cout << "Problema para criar arquivo"; exit(1); }
         else {
             cout << "\t\t-- Registrando adm --\nSenha: "; cin >> senha;
-            fwrite(&senha, sizeof(senha), 1, adm);
+            fwrite(&senha, sizeof(senha), 1, adm); // Gravação em bloco binário puro
             cout << "\nAdm cadastrado, voltando ao menu geral.\n";
             fclose(adm); system("pause"); return true;
         }
     } else {
+        // Se o arquivo já existir, lê a senha salva em disco e compara com o input do console
         cout << "\t\t-- Verificando ADM --\nSenha: "; cin >> senha;
         fread(&senha_adm, sizeof(senha_adm), 1, adm);
         fclose(adm);
+        
+        // strcmp retorna 0 se as cadeias de caracteres forem idênticas
         if (strcmp(senha, senha_adm) == 0) return true;
         else { cout << "\nSenha incorreta.\n"; return false; }
     }
 }
 
+/**
+ * Menu do Usuário Comum.
+ */
 void menu_user() {
     int op = -1;
     do {
@@ -105,15 +125,16 @@ void menu_user() {
         cin >> op;
 
         switch (op) {
-            case 1: break;
+            case 1: break; // Fluxo reservado para o motor de busca da árvore binária de decisão
             case 2: {
                 system("cls");
                 string nomeBusca;
                 double notaInput;
                 cout << "Digite o nome exato do filme que deseja assistir: ";
-                cin.ignore();
-                getline(cin, nomeBusca);
+                cin.ignore(); // Limpa o buffer de entrada do caractere '\n' deixado pelo cin anterior
+                getline(cin, nomeBusca); // Captura nomes compostos com espaços de forma correta
                 
+                // Algoritmo de Busca Sequencial nativo sobre a estrutura de lista encadeada simples
                 Nodo* atual = catalogo.getCabeca();
                 bool encontrado = false;
 
@@ -127,7 +148,7 @@ void menu_user() {
                         
                         cout << "\nSucesso! Filme assistido e avaliado.\n";
                         encontrado = true;
-                        break;
+                        break; 
                     }
                     atual = atual->proximo;
                 }
@@ -144,6 +165,10 @@ void menu_user() {
     } while (op != 0); 
 }
 
+/**
+ * Fluxo de Criação e Cadastro de Novos Filmes/Séries.
+ * Recolhe os dados estruturados, calcula o estado inicial de notas e salva 
+ */
 void cadastrar_filme() {
     system("cls");
     cout << "\t\t--- CADASTRAR NOVO CONTEUDO ---\n\n";
@@ -168,28 +193,30 @@ void cadastrar_filme() {
     cout << "\nDefina as estrelas iniciais deste conteudo (0.0 para nenhuma, ou de 1.0 a 5.0): ";
     cin >> notaInicial;
 
+    // Regra de Negócio: Se receber nota inicial válida, o sistema computa o primeiro voto para o histórico
     if (notaInicial >= 1.0 && notaInicial <= 5.0) {
         totalAvaliacoesIniciais = 1;
     } else {
-        notaInicial = 0.0;
+        notaInicial = 0.0; // Tratamento de segurança caso o usuário digite um valor fora do escopo
     }
 
+    // Conversão segura do tipo inteiro (do menu) para o tipo enumerado (Enum Class)
     Tipo tipoSelecionado = static_cast<Tipo>(opTipo);
     Genero generoSelecionado = static_cast<Genero>(opGenero);
 
-    // Instancia o conteúdo passando os dados coletados (views inicia como 0)
     Conteudo novoConteudo(nome, tipoSelecionado, generoSelecionado, ano, 0, notaInicial, totalAvaliacoesIniciais);
     catalogo.inserirConteudo(novoConteudo);
 
+    // Abre o arquivo de texto em modo de concatenação para acrescentar a nova linha no fim
     ofstream arquivo("catalogo.txt", ios::app);
     if (arquivo.is_open()) {
         arquivo << nome << ";" 
                 << opTipo << ";" 
                 << opGenero << ";" 
                 << ano << ";" 
-                << 0 << ";"                  // views
-                << notaInicial << ";"        // somaEstrelas
-                << totalAvaliacoesIniciais   // totalAvaliacoes
+                << 0 << ";"                  // Inicializa as visualizações em zero
+                << notaInicial << ";"        // Salva a soma das estrelas informada
+                << totalAvaliacoesIniciais   // Salva a quantidade de avaliações iniciais (0 ou 1)
                 << "\n";   
         arquivo.close();
     } else {
@@ -201,23 +228,32 @@ void cadastrar_filme() {
     system("pause");
 }
 
+/**
+ * Lê o arquivo em formato CSV delimitado por ponto e vírgula (;) 
+ */
 void carregar_dados_iniciais() {
     ifstream arquivo("catalogo.txt");
+    
+    // Se o arquivo não existir, cria um em branco para evitar erros futuros de execução
     if (!arquivo.is_open()) {
         ofstream novoArquivo("catalogo.txt");
         novoArquivo.close();
         return;
     }
+    
     string nome;
     string strTipo, strGenero, strAno, strViews, strSomaEstrelas, strTotalAvaliacoes;
+    
+    // Realiza a leitura tokenizada quebrando as variáveis a partir do caractere delimitador ';'
     while (getline(arquivo, nome, ';')) {
         getline(arquivo, strTipo, ';');
         getline(arquivo, strGenero, ';');
         getline(arquivo, strAno, ';');
         getline(arquivo, strViews, ';');
         getline(arquivo, strSomaEstrelas, ';');
-        getline(arquivo, strTotalAvaliacoes);    
+        getline(arquivo, strTotalAvaliacoes); // O último campo não leva delimitador, pois termina com a quebra de linha ('\n')    
 
+        // Converte as variáveis que vieram como strings brutas de volta para os seus tipos de dados nativos
         Tipo tipo = static_cast<Tipo>(stoi(strTipo));
         Genero genero = static_cast<Genero>(stoi(strGenero));
         int ano = stoi(strAno);
@@ -225,6 +261,7 @@ void carregar_dados_iniciais() {
         double somaEstrelas = stod(strSomaEstrelas);
         int totalAvaliacoes = stoi(strTotalAvaliacoes);
 
+        // Instancia o objeto carregado de dados históricos e reconstrói o nó dentro do catálogo
         Conteudo antigoConteudo(nome, tipo, genero, ano, views, somaEstrelas, totalAvaliacoes);
         catalogo.inserirConteudo(antigoConteudo);
     }
