@@ -1,30 +1,38 @@
 #ifndef ARVORE_HPP
 #define ARVORE_HPP
 
-#include "../includes/ListaDupla.hpp"
-#include "../includes/Lista.hpp"
-#include <iostream>
-#include <fstream>
 #include <string>
+#include <fstream>
+#include "ListaDupla.hpp"
+#include "Lista.hpp"
 
-
-using namespace std;
-
-class nodo{
-    public:
-    char tipo;
-    string texto;
-    nodo *nao, *sim;
+// Struct necessária para guardar as preferências extraídas das folhas da árvore
+struct Preferencia {
+    std::string texto;
+    int idTipo;
+    int idGenero;
 };
 
-class Arvore{
-    private:
-    nodo * raiz;
-    nodo* criar(ifstream& arq);
+// Estrutura do nó da Árvore de Decisão
+struct nodo {
+    char tipo; // 'P' para Pergunta, 'R' para Resposta (Folha)
+    std::string texto;
+    nodo* sim;
+    nodo* nao;
+};
 
-    public:
-    ListaDupla percorrer(Lista &catalogo);
+class Arvore {
+private:
+    nodo* raiz;
+
+    // Métodos auxiliares privados
+    nodo* criar(std::ifstream& arq);
+    Preferencia converter(nodo* atual);
+    ListaDupla montarPref(Preferencia pref, Lista &catalogo);
+
+public:
     Arvore();
+    ListaDupla percorrer(Lista &catalogo);
 };
 
-#endif
+#endif // ARVORE_HPP

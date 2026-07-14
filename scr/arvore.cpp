@@ -5,11 +5,7 @@
 #include <sstream>
 #include <iostream>
 
-
-typedef struct Preferencia{
-    int idTipo, idGenero;
-    string texto;
-}Preferencia;
+using namespace std;
 
 // Construtor: Abre o arquivo e chama o criar para iniciar a raiz
 Arvore::Arvore() {
@@ -24,21 +20,21 @@ Arvore::Arvore() {
     }
 }
 
-
+// Reconstrói a árvore de forma recursiva vinda do arquivo txt
 nodo* Arvore::criar(ifstream& arq){
 
-    //checa pra ver se o arq abriu realmente
+    // Checa pra ver se o arq abriu realmente
     if(!arq.is_open()) return nullptr;
 
     string tipo;
 
-    //checa se o arquivo ta terminou
+    // Checa se o arquivo terminou
     if(!getline(arq, tipo, ';'))return nullptr;
     
-    // checa se é um nó ou folha()
+    // Checa se é um nó vazio
     if(tipo == "null")return nullptr;
 
-    //criando um novo nó
+    // Criando um novo nó
     nodo* novo = new nodo();
 
     novo->tipo = tipo[0];
@@ -48,9 +44,9 @@ nodo* Arvore::criar(ifstream& arq){
     novo->sim = criar(arq);
 
     return novo;
-
 }
 
+// Faz as perguntas do quiz navegando pelos ponteiros de acordo com o usuário
 ListaDupla Arvore::percorrer(Lista &catalogo){
 
     nodo* atual = raiz;
@@ -62,14 +58,14 @@ ListaDupla Arvore::percorrer(Lista &catalogo){
     cout << "\tN - Nao"<< endl;
     cout << "\tS - Sim"<< endl << endl;
 
-    //percorre arvore de acordo com escolhas do usuario
-    //até chegar a folha com as informações de preferencia
+    // Percorre a árvore de acordo com as escolhas do usuário
+    // até chegar na folha com as informações de preferência
     while(atual->tipo == 'P'){
         
         cout << atual->texto << endl;
         cin >> op;
         if (islower(op))
-            op =toupper(op);
+            op = toupper(op);
 
         switch(op){
             case 'N':
@@ -82,41 +78,57 @@ ListaDupla Arvore::percorrer(Lista &catalogo){
                 cout << "Por favor, responda 'N' ou 'S'" << endl;
                 system("pause");
                 break;
-
         }
     }
 
-    //Converter: converte texto do atual para uma struct de preferencia
-    //montarPref: Usa a struct pra montar a lista
+    // Converter: converte texto do atual para uma struct de preferencia
+    // montarPref: Usa a struct pra montar a lista
     return montarPref(converter(atual), catalogo);
 }
 
-ListaDupla montarPref(Preferencia pref, Lista &catalogo){
+// Preenche a ListaDupla varrendo o catálogo original com os filtros da folha
+ListaDupla Arvore::montarPref(Preferencia pref, Lista &catalogo){
     ListaDupla l;
 
     system("cls");
     cout << "Montando sua lista..." << endl;
 
-    //Aqui percorrer o catalogo e verificar se atributos dos conteudos batem
-    // e inserir em "l" os que satisfazem as infos de "pref", exceto texto.
+    Nodo* atualCatalogo = catalogo.getCabeca();
+
+    // Loop para passar filme por filme do catálogo bruto
+    while (atualCatalogo != nullptr) {
+        Conteudo midia = atualCatalogo->dado;
+
+        // CORREÇÃO: Convertendo explicitamente os enums retornados para 'int' usando static_cast
+        int midiaTipo = static_cast<int>(midia.getTipo());
+        int midiaGenero = static_cast<int>(midia.getGenero());
+
+        // Agora a comparação "int == int" funciona perfeitamente!
+        if (midiaTipo == pref.idTipo && midiaGenero == pref.idGenero) {
+            l.inserir(midia); // Insere na nossa lista dupla de recomendação
+        }
+        
+        atualCatalogo = atualCatalogo->proximo; // Vai para o próximo item do catálogo
+    }
 
     system("cls");
-    cout << "Recomendando " << pref.texto << ":" <<endl<<endl;
+    cout << "Recomendando " << pref.texto << ":" << endl << endl;
 
     return l;
 }
 
-Preferencia converter(nodo* atual){
+// Converte a linha de texto da folha em dados numéricos limpos
+Preferencia Arvore::converter(nodo* atual){
     Preferencia pref;
     stringstream dado(atual->texto);
     string tipo, genero;
     
-    //Lê cada parte do texto de atual separando por ";"
+    // Lê cada parte do texto de atual separando por ";"
     getline(dado, pref.texto, ';');
     getline(dado, tipo, ';');
     getline(dado, genero);
 
-    //Converte para int pq getline só lê string
+    // Converte para int pq getline só lê string
     pref.idTipo = stoi(tipo);
     pref.idGenero = stoi(genero);
 
