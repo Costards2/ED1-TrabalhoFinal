@@ -56,7 +56,7 @@ public:
     
     void incrementarVisualizacao();
 
-    void avaliarConteudo(double estrelas); 
+    void avaliarConteudo(); 
     double getMediaEstrelas() const;       
     int getTotalAvaliacoes() const;
     double getSomaEstrelas() const;

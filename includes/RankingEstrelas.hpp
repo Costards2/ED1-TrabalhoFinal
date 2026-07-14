@@ -9,7 +9,7 @@ class ListaDupla;
 
 class RankingEstrelas {
 private:
-    ListaDupla* cabeca;
+    nodo2* cabeca;
     int tamanho;
     void removerUltimo();
 

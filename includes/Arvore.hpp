@@ -1,7 +1,8 @@
 #ifndef ARVORE_HPP
 #define ARVORE_HPP
 
-
+#include "../includes/ListaDupla.hpp"
+#include "../includes/Lista.hpp"
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -22,7 +23,7 @@ class Arvore{
     nodo* criar(ifstream& arq);
 
     public:
-    Lista percorrer(Lista &catalogo);
+    ListaDupla percorrer(Lista &catalogo);
     Arvore();
 };
 
