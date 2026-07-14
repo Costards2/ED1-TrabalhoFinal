@@ -20,7 +20,7 @@ RankingVisualizacoes::~RankingVisualizacoes() {
 
     NodoDuplo* atual = cabeca;
     for (int i = 0; i < tamanho; i++) {
-        NodoDuplo* prox = atual->proximo; // Linha 26 corrigida com sucesso
+        NodoDuplo* prox = atual->proximo; 
         delete atual; // Liberação de memória Heap nodo por nodo
         atual = prox;
     }

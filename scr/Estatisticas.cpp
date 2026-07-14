@@ -1,5 +1,5 @@
 #include "../includes/Estatisticas.hpp"
-#include "../includes/ListaCatalogo.hpp"
+#include "../includes/Lista.hpp"
 #include <iostream>
 #include <iomanip>
 
