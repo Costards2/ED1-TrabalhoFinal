@@ -1,4 +1,5 @@
 #include "../includes/Arvore.hpp"
+#include "../includes/ListaDupla.hpp"
 #include "../includes/Lista.hpp"
 #include <string>
 #include <sstream>
@@ -50,7 +51,7 @@ nodo* Arvore::criar(ifstream& arq){
 
 }
 
-Lista Arvore::percorrer(Lista &catalogo){
+ListaDupla Arvore::percorrer(Lista &catalogo){
 
     nodo* atual = raiz;
 
@@ -90,8 +91,8 @@ Lista Arvore::percorrer(Lista &catalogo){
     return montarPref(converter(atual), catalogo);
 }
 
-Lista montarPref(Preferencia pref, Lista &catalogo){
-    Lista l;
+ListaDupla montarPref(Preferencia pref, Lista &catalogo){
+    ListaDupla l;
 
     system("cls");
     cout << "Montando sua lista..." << endl;

@@ -132,11 +132,20 @@ void Conteudo::incrementarVisualizacao() {
  * Registra o voto de um usuário.
  * Realiza uma validação robusta para garantir que a nota informada está estritamente entre 1.0 e 5.0.
  */
-void Conteudo::avaliarConteudo(double estrelas) {
-    if (estrelas >= 1.0 && estrelas <= 5.0) {
-        somaEstrelas += estrelas; // Acumula o valor absoluto da nota dada
-        totalAvaliacoes++;        // Registra que mais um voto válido foi computado
-    }
+void Conteudo::avaliarConteudo() {
+    double estrelas;
+    cout << "Avalie com um numero de 1 a 5!" <<endl;
+    do{
+        cout << "Estrelas: ";
+        cin >> estrelas;
+        if (estrelas >= 1.0 && estrelas <= 5.0) {
+            somaEstrelas += estrelas; // Acumula o valor absoluto da nota dada
+            totalAvaliacoes++;        // Registra que mais um voto válido foi computado
+        }
+        else{
+            cout << "Digite um numero valido";
+        }
+    }while(1);
 }
 
 /**

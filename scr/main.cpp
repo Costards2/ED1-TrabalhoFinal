@@ -115,7 +115,7 @@ bool validar_adm() {
  */
 void menu_user() {
     int op = -1;
-    Lista recomendacoes;
+    ListaDupla recomendacoes;
 
     do {
         system("cls");
@@ -129,43 +129,15 @@ void menu_user() {
         switch (op) {
             case 1:
                 recomendacoes = quiz.percorrer(catalogo);
-                recomendacoes.visualisar();
-                break; // Fluxo reservado para o motor de busca da árvore binária de decisão
-            case 2: {
-                system("cls");
-                string nomeBusca;
-                double notaInput;
-                cout << "Digite o nome exato do filme que deseja assistir: ";
-                cin.ignore(); // Limpa o buffer de entrada do caractere '\n' deixado pelo cin anterior
-                getline(cin, nomeBusca); // Captura nomes compostos com espaços de forma correta
-                
-                // Algoritmo de Busca Sequencial nativo sobre a estrutura de lista encadeada simples
-                Nodo* atual = catalogo.getCabeca();
-                bool encontrado = false;
-
-                while (atual != nullptr) {
-                    if (atual->dado.getNome() == nomeBusca) {
-                        cout << "\nInserindo nota de avaliacao (1.0 a 5.0): ";
-                        cin >> notaInput;
-                        
-                        atual->dado.incrementarVisualizacao();
-                        atual->dado.avaliarConteudo(notaInput);
-                        
-                        cout << "\nSucesso! Filme assistido e avaliado.\n";
-                        encontrado = true;
-                        break; 
-                    }
-                    atual = atual->proximo;
-                }
-
-                if (!encontrado) {
-                    cout << "\nFilme nao encontrado no catalogo.\n";
-                }
-                system("pause");
+                recomendacoes.visualizar();
                 break;
-            }
-            case 0: break;
-            default: cout << "\n\t\tOpcao invalida. Tente novamente.\n"; system("pause"); break;
+            case 2: 
+                assistirAvaliar();
+                break;
+            case 0: 
+                break;
+            default: 
+                cout << "\n\t\tOpcao invalida. Tente novamente.\n"; system("pause"); break;
         }
     } while (op != 0); 
 }
@@ -213,7 +185,7 @@ void cadastrar_filme() {
     catalogo.inserirConteudo(novoConteudo);
 
     // Abre o arquivo de texto em modo de concatenação para acrescentar a nova linha no fim
-    ofstream arquivo("catalogo.txt", ios::app);
+    ofstream arquivo("../data/catalogo.txt", ios::app);
     if (arquivo.is_open()) {
         arquivo << nome << ";" 
                 << opTipo << ";" 
@@ -237,11 +209,11 @@ void cadastrar_filme() {
  * Lê o arquivo em formato CSV delimitado por ponto e vírgula (;) 
  */
 void carregar_dados_iniciais() {
-    ifstream arquivo("catalogo.txt");
+    ifstream arquivo("../data/catalogo.txt");
     
     // Se o arquivo não existir, cria um em branco para evitar erros futuros de execução
     if (!arquivo.is_open()) {
-        ofstream novoArquivo("catalogo.txt");
+        ofstream novoArquivo("../data/catalogo.txt");
         novoArquivo.close();
         return;
     }
@@ -271,4 +243,36 @@ void carregar_dados_iniciais() {
         catalogo.inserirConteudo(antigoConteudo);
     }
     arquivo.close();
+}
+
+void assistirAvaliar(){
+    string nomeBusca;
+
+    system("cls");
+    cout << "Digite o nome exato do filme que deseja assistir: ";
+    cin.ignore(); // Limpa o buffer de entrada do caractere '\n' deixado pelo cin anterior
+    getline(cin, nomeBusca); // Captura nomes compostos com espaços de forma correta
+                
+    // Algoritmo de Busca Sequencial nativo sobre a estrutura de lista encadeada simples
+    Nodo* atual = catalogo.getCabeca();
+    bool encontrado = false;
+
+    while (atual != nullptr) {
+        if (atual->dado.getNome() == nomeBusca) {
+            cout << "\nInserindo nota de avaliacao (1.0 a 5.0): ";
+                        
+            atual->dado.incrementarVisualizacao();
+            atual->dado.avaliarConteudo();
+                        
+            cout << "\nSucesso! Filme assistido e avaliado.\n";
+            encontrado = true;
+            break; 
+        }
+
+        atual = atual->proximo;
+        }
+        if (!encontrado) 
+            cout << "\nFilme nao encontrado no catalogo.\n";
+            
+        system("pause");
 }

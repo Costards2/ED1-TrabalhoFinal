@@ -6,10 +6,7 @@ using namespace std;
 /**
  * Construtor do Nodo.nó.
  */
-Nodo::Nodo(Conteudo c) {
-    dado = c;
-    proximo = nullptr;
-}
+
 
 /**
  * Construtor da Lista.
@@ -35,7 +32,7 @@ Lista::~Lista() {
  * Insere um novo conteúdo mantendo a ordenação alfabética crescente (A-Z).
  */
 void Lista::inserirConteudo(Conteudo c) {
-    Nodo* novoNodo = new Nodo(c);
+    Nodo* novoNodo = new Nodo();
     
     // A lista está vazia OU o novo elemento deve se tornar a nova cabeça (ordem alfabética)
     if (cabeca == nullptr || cabeca->dado.getNome() >= c.getNome()) {
@@ -112,6 +109,8 @@ void Lista::listar() const {
         Proxy = Proxy->proximo;
     }
 }
+
+
 
 /**
  * Getter publico da cabeça
