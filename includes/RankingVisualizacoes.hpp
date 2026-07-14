@@ -8,7 +8,7 @@
 
 class RankingVisualizacoes {
 private:
-    NodoDuplo* cabeca;
+    ListaDupla* cabeca;
     int tamanho; 
 
     void removerUltimo(); 
@@ -18,8 +18,8 @@ public:
     ~RankingVisualizacoes();
 
     void registrarVisualizacao(Conteudo c);
-    void imprimirCarrossel(NodoDuplo*& noAtual, char direcao) const; 
-    NodoDuplo* getCabeca() const;
+    void imprimirCarrossel(ListaDupla*& noAtual, char direcao) const; 
+    ListaDupla* getCabeca() const;
 };
 
 #endif // RANKINGVISUALIZACOES_HPP

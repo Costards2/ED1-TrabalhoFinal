@@ -1,8 +1,8 @@
-#include "../includes/NodoDuplo.hpp"
+#include "../includes/ListaDupla.hpp"
 
 // Construtor inicializando os ponteiros vizinhos como nulos
-NodoDuplo::NodoDuplo(Conteudo c) {
+ListaDupla::ListaDupla(Conteudo c) {
     dado = c;
-    anterior = nullptr;
+    ant = nullptr;
     proximo = nullptr;
 }

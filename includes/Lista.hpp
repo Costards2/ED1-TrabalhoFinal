@@ -8,7 +8,6 @@ public:
     Conteudo dado;
     Nodo* proximo;
 
-    Nodo(Conteudo c);
 };
 
 class Lista {
