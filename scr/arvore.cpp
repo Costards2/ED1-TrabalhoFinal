@@ -50,7 +50,7 @@ nodo* Arvore::criar(ifstream& arq){
 
 }
 
-Lista Arvore::percorrer(){
+Lista Arvore::percorrer(Lista &catalogo){
 
     nodo* atual = raiz;
 
@@ -87,10 +87,10 @@ Lista Arvore::percorrer(){
 
     //Converter: converte texto do atual para uma struct de preferencia
     //montarPref: Usa a struct pra montar a lista
-    return montarPref(converter(atual));
+    return montarPref(converter(atual), catalogo);
 }
 
-Lista montarPref(Preferencia pref){
+Lista montarPref(Preferencia pref, Lista &catalogo){
     Lista l;
 
     system("cls");

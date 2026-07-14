@@ -1,25 +1,29 @@
-#ifndef ARVORE_HPP
-#define ARVORE_HPP
+#ifndef ARVORE_H
+#define ARVORE_H
 
-#include <string>
+
+#include <iostream>
 #include <fstream>
-#include "ListaCatalogo.hpp"
+#include <string>
 
-class nodo {
-public:
-    std::string tipo;
-    std::string texto; 
-    nodo *nao;
-    nodo *sim;
+
+using namespace std;
+
+class nodo{
+    public:
+    char tipo;
+    string texto;
+    nodo *nao, *sim;
 };
 
-class Arvore {
-public:
-    nodo* raiz;
+class Arvore{
+    private:
+    nodo * raiz;
+    nodo* criar(ifstream& arq);
 
+    public:
+    Lista percorrer(Lista &catalogo);
     Arvore();
-    ListaCatalogo percorrer(nodo* raiz);
-    nodo* criar(std::ifstream& arq);
 };
 
-#endif // ARVORE_HPP
+#endif

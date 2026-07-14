@@ -5,7 +5,7 @@
 
 #include "../includes/Arvore.hpp"
 #include "../includes/Conteudo.hpp"
-#include "../includes/ListaCatalogo.hpp"
+#include "../includes/Lista.hpp"
 #include "../includes/RankingEstrelas.hpp"
 #include "../includes/RankingVisualizacoes.hpp"
 #include "../includes/Estatisticas.hpp"
@@ -119,7 +119,7 @@ void menu_user() {
         system("cls");
         cout << "\t\t--- MENU DO USUARIO ---\n\n"
              << "1 - Responder quiz de recomendacao\n"  
-             << "2 - Assistir e Avaliar um Conteudo\n"      
+             << "2 - Assistir e Avaliar um Conteudo\n"       
              << "0 - Voltar.\n\n"
              << "\tResposta: ";
         cin >> op;

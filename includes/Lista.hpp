@@ -1,5 +1,5 @@
-#ifndef LISTACATALOGO_HPP
-#define LISTACATALOGO_HPP
+#ifndef LISTA_HPP
+#define LISTA_HPP
 
 #include "Conteudo.hpp"
 
@@ -21,8 +21,8 @@ public:
 
     void inserirConteudo(Conteudo c);
     bool removerConteudo(std::string nome);
-    void listarCatalogo() const;
+    void listar() const;
     Nodo* getCabeca() const; 
 };
 
-#endif // LISTACATALOGO_HPP
+#endif // LISTA_HPP

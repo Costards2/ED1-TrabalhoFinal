@@ -1,4 +1,4 @@
-#include "../includes/ListaCatalogo.hpp"
+#include "../includes/Lista.hpp"
 #include <iostream>
 
 using namespace std;
@@ -90,23 +90,23 @@ bool Lista::removerConteudo(string nome) {
 }
 
 /**
- * Exibe na tela todos os elementos presentes no catálogo atual.
+ * Exibe na tela todos os elementos presentes na lista.
  * Utiliza um ponteiro iterador local para não perder a referência do início da lista.
  */
-void Lista::listarCatalogo() const {
+void Lista::listar() const {
     if (cabeca == nullptr) {
-        cout << "Catalogo vazio." << endl;
+        cout << "Lista vazio." << endl;
         return;
     }
     
     // Ponteiro auxiliar caminha pela lista do início ao fim
     Nodo* Proxy = cabeca;
     while (Proxy != nullptr) {
-        cout << "Nome: " << Proxy->dado.getNome() 
-             << " | Tipo: " << Proxy->dado.getTipoString()
-             << " | Genero: " << Proxy->dado.getGeneroString()
-             << " | Ano: " << Proxy->dado.getAnoLancamento()
-             << " | Views: " << Proxy->dado.getNumVisualizacoes() << endl;
+        cout << "Nome: " << Proxy->dado.getNome() << endl
+             << " | Tipo: " << Proxy->dado.getTipoString() << endl
+             << " | Genero: " << Proxy->dado.getGeneroString()<< endl
+             << " | Ano: " << Proxy->dado.getAnoLancamento() << endl
+             << " | Views: " << Proxy->dado.getNumVisualizacoes() << endl<< endl;
         
         // Move o iterador para o próximo nó da corrente
         Proxy = Proxy->proximo;
