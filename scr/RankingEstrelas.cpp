@@ -20,9 +20,9 @@ RankingEstrelas::RankingEstrelas() {
 RankingEstrelas::~RankingEstrelas() {
     if (cabeca == nullptr) return;
 
-    NodoDuplo* atual = cabeca;
+    ListaDupla* atual = cabeca;
     for (int i = 0; i < tamanho; i++) {
-        NodoDuplo* prox = atual->proximo;
+        ListaDupla* prox = atual->proximo;
         delete atual; // Desalocação manual de memória
         atual = prox;
     }
@@ -36,7 +36,7 @@ void RankingEstrelas::removerUltimo() {
     if (cabeca == nullptr) return;
 
     // Em listas circulares duplas, o anterior da cabeça é, nativamente, o último elemento
-    NodoDuplo* ultimo = cabeca->anterior;
+    ListaDupla* ultimo = cabeca->ant;
     
     if (cabeca == ultimo) {
         // CASO 1: A lista possui apenas um único elemento
@@ -44,9 +44,9 @@ void RankingEstrelas::removerUltimo() {
         cabeca = nullptr;
     } else {
         // CASO 2: Ajusta os ponteiros do penúltimo elemento para fechar o círculo com a cabeça
-        NodoDuplo* penultimo = ultimo->anterior;
+        ListaDupla* penultimo = ultimo->ant;
         penultimo->proximo = cabeca;
-        cabeca->anterior = penultimo;
+        cabeca->ant = penultimo;
         delete ultimo;
     }
     tamanho--; // Atualiza o tamanho do mapa de registros
@@ -58,7 +58,7 @@ void RankingEstrelas::removerUltimo() {
 void RankingEstrelas::registrarAvaliacao(Conteudo c) {
     // PRIMEIRO PASSO: Verifica se o filme já existia no ranking para atualizar seus dados históricos
     if (cabeca != nullptr) {
-        NodoDuplo* atual = cabeca;
+        ListaDupla* atual = cabeca;
         for (int i = 0; i < tamanho; i++) {
             if (atual->dado.getNome() == c.getNome()) {
                 atual->dado = c; // Atualiza o objeto interno com a nova nota computada
@@ -66,8 +66,8 @@ void RankingEstrelas::registrarAvaliacao(Conteudo c) {
                 // Se houver necessidade de reordenar o ranking por causa da nova nota,
                 // removemos temporariamente o nó para reinseri-lo na posição correta
                 if (tamanho > 1 && atual != cabeca) {
-                    atual->anterior->proximo = atual->proximo;
-                    atual->proximo->anterior = atual->anterior;
+                    atual->ant->proximo = atual->proximo;
+                    atual->proximo->ant = atual->ant;
                     tamanho--;
                     break;
                 }
@@ -83,13 +83,13 @@ void RankingEstrelas::registrarAvaliacao(Conteudo c) {
     }
 
     // SEGUNDO PASSO: Se o conteúdo é novo no ranking, aloca um novo nó duplo
-    NodoDuplo* novoNodo = new NodoDuplo(c);
+    ListaDupla* novoNodo = new ListaDupla(c);
 
     // CASO 1: O ranking está totalmente vazio
     if (cabeca == nullptr) {
         cabeca = novoNodo;
         cabeca->proximo = cabeca;   // Aponta para si mesmo para iniciar a circularidade
-        cabeca->anterior = cabeca;  // Aponta para si mesmo em ambas as direções
+        cabeca->ant = cabeca;  // Aponta para si mesmo em ambas as direções
         tamanho++;
         return;
     }
@@ -102,16 +102,16 @@ void RankingEstrelas::registrarAvaliacao(Conteudo c) {
 
     // CASO 2: O novo elemento deve assumir a liderança (Cabeça do Ranking)
     if (eMaiorOuIgual) {
-        NodoDuplo* ultimo = cabeca->anterior;
+        ListaDupla* ultimo = cabeca->ant;
         novoNodo->proximo = cabeca;
-        novoNodo->anterior = ultimo;
-        cabeca->anterior = novoNodo;
+        novoNodo->ant = ultimo;
+        cabeca->ant = novoNodo;
         ultimo->proximo = novoNodo;
         cabeca = novoNodo; // Atualiza o ponteiro de início do ranking
         tamanho++;
     } else {
         // CASO 3: Varre o ranking para encontrar a posição intermediária ou final correta
-        NodoDuplo* atual = cabeca;
+        ListaDupla* atual = cabeca;
         while (atual->proximo != cabeca) {
             bool proximoEMelhor = (atual->proximo->dado.getMediaEstrelas() > novoNodo->dado.getMediaEstrelas()) ||
                                   (atual->proximo->dado.getMediaEstrelas() == novoNodo->dado.getMediaEstrelas() && 
@@ -121,8 +121,8 @@ void RankingEstrelas::registrarAvaliacao(Conteudo c) {
         }
         // Faz a costura de ponteiros duplos para encaixar o nó na posição localizada
         novoNodo->proximo = atual->proximo;
-        novoNodo->anterior = atual;
-        atual->proximo->anterior = novoNodo;
+        novoNodo->ant = atual;
+        atual->proximo->ant = novoNodo;
         atual->proximo = novoNodo;
         tamanho++;
     }
@@ -135,7 +135,7 @@ void RankingEstrelas::registrarAvaliacao(Conteudo c) {
 /**
  * Responsável o ranking no console simulando uma interface de carrossel.
  */
-void RankingEstrelas::imprimirCarrossel(NodoDuplo*& noAtual, char direcao) const {
+void RankingEstrelas::imprimirCarrossel(ListaDupla*& noAtual, char direcao) const {
     if (cabeca == nullptr) {
         cout << "Ranking de avaliacoes vazio." << endl;
         return;
@@ -149,13 +149,13 @@ void RankingEstrelas::imprimirCarrossel(NodoDuplo*& noAtual, char direcao) const
         if (direcao == 'D' || direcao == 'd') {
             noAtual = noAtual->proximo;
         } else if (direcao == 'E' || direcao == 'e') {
-            noAtual = noAtual->anterior;
+            noAtual = noAtual->ant;
         }
     }
 
     // Loop interno para descobrir numericamente a posição real (#) do nó atual na tela
     int posicao = 1;
-    NodoDuplo* buscaPosicao = cabeca;
+    ListaDupla* buscaPosicao = cabeca;
     while (buscaPosicao != noAtual) {
         posicao++;
         buscaPosicao = buscaPosicao->proximo;
@@ -174,6 +174,6 @@ void RankingEstrelas::imprimirCarrossel(NodoDuplo*& noAtual, char direcao) const
     cout << "[E] Voltar | [D] Avancar | [M] Menu Principal" << endl;
 }
 
-NodoDuplo* RankingEstrelas::getCabeca() const {
+ListaDupla* RankingEstrelas::getCabeca() const {
     return cabeca;
 }

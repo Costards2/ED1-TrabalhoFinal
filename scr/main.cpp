@@ -115,6 +115,8 @@ bool validar_adm() {
  */
 void menu_user() {
     int op = -1;
+    Lista recomendacoes;
+
     do {
         system("cls");
         cout << "\t\t--- MENU DO USUARIO ---\n\n"
@@ -125,7 +127,10 @@ void menu_user() {
         cin >> op;
 
         switch (op) {
-            case 1: break; // Fluxo reservado para o motor de busca da árvore binária de decisão
+            case 1:
+                recomendacoes = quiz.percorrer(catalogo);
+                recomendacoes.visualisar();
+                break; // Fluxo reservado para o motor de busca da árvore binária de decisão
             case 2: {
                 system("cls");
                 string nomeBusca;

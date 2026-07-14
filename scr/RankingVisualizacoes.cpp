@@ -18,9 +18,9 @@ RankingVisualizacoes::RankingVisualizacoes() {
 RankingVisualizacoes::~RankingVisualizacoes() {
     if (cabeca == nullptr) return;
 
-    NodoDuplo* atual = cabeca;
+    ListaDupla* atual = cabeca;
     for (int i = 0; i < tamanho; i++) {
-        NodoDuplo* prox = atual->proximo; 
+        ListaDupla* prox = atual->proximo; // Linha 26 corrigida com sucesso
         delete atual; // Liberação de memória Heap nodo por nodo
         atual = prox;
     }
@@ -34,16 +34,16 @@ void RankingVisualizacoes::removerUltimo() {
     if (cabeca == nullptr) return;
 
     // Em uma lista circular dupla, o ponteiro 'anterior' da cabeça mapeia diretamente o último nó
-    NodoDuplo* ultimo = cabeca->anterior;
+    ListaDupla* ultimo = cabeca->ant;
     if (cabeca == ultimo) {
         // CASO 1: Há apenas um elemento único na lista
         delete cabeca;
         cabeca = nullptr;
     } else {
         // CASO 2: Desconecta o último nó ajustando o penúltimo para fechar o elo com a cabeça
-        NodoDuplo* penultimo = ultimo->anterior;
+        ListaDupla* penultimo = ultimo->ant;
         penultimo->proximo = cabeca;
-        cabeca->anterior = penultimo;
+        cabeca->ant = penultimo;
         delete ultimo;
     }
     tamanho--; // Decrementa o controle de registros ativos
@@ -57,7 +57,7 @@ void RankingVisualizacoes::registrarVisualizacao(Conteudo c) {
 
     // PRIMEIRO PASSO: Varre a lista circular para validar se o título já se encontra no ranking
     if (cabeca != nullptr) {
-        NodoDuplo* atual = cabeca;
+        ListaDupla* atual = cabeca;
         for (int i = 0; i < tamanho; i++) {
             if (atual->dado.getNome() == c.getNome()) {
                 atual->dado = c; // Atualiza o objeto interno clonado com a nova contagem de acessos
@@ -65,8 +65,8 @@ void RankingVisualizacoes::registrarVisualizacao(Conteudo c) {
                 // Se o nó atualizado não for a cabeça, desconecta ele temporariamente da corrente 
                 // para que o algoritmo descubra sua nova posição ordenada
                 if (tamanho > 1 && atual != cabeca) {
-                    atual->anterior->proximo = atual->proximo;
-                    atual->proximo->anterior = atual->anterior;
+                    atual->ant->proximo = atual->proximo;
+                    atual->proximo->ant = atual->ant;
                     tamanho--;
                     break; // Aborta a varredura para seguir para o fluxo de reajuste de posição
                 }
@@ -82,36 +82,36 @@ void RankingVisualizacoes::registrarVisualizacao(Conteudo c) {
     }
 
     // SEGUNDO PASSO: Se o conteúdo não estava no ranking, aloca um novo nó duplo na memória
-    NodoDuplo* novoNodo = new NodoDuplo(c);
+    ListaDupla* novoNodo = new ListaDupla(c);
 
     // CASO 1: A estrutura de ranking está totalmente vazia
     if (cabeca == nullptr) {
         cabeca = novoNodo;
         cabeca->proximo = cabeca;  // O nó fecha o circuito apontando para si mesmo
-        cabeca->anterior = cabeca; // Ambas as direções apontam para a origem inicial
+        cabeca->ant = cabeca; // Ambas as direções apontam para a origem inicial
         tamanho++;
         return;
     }
 
     // CASO 2: O novo elemento possui mais views que o atual líder e deve assumir a cabeça (Top #1)
     if (novoNodo->dado.getNumVisualizacoes() >= cabeca->dado.getNumVisualizacoes()) {
-        NodoDuplo* ultimo = cabeca->anterior;
+        ListaDupla* ultimo = cabeca->ant;
         novoNodo->proximo = cabeca;
-        novoNodo->anterior = ultimo;
-        cabeca->anterior = novoNodo;
+        novoNodo->ant = ultimo;
+        cabeca->ant = novoNodo;
         ultimo->proximo = novoNodo;
         cabeca = novoNodo; // Atualiza o ponteiro de entrada para o novo campeão de acessos
         tamanho++;
     } else {
         // CASO 3: Busca linear para inserção ordenada no meio ou final do ranking circular
-        NodoDuplo* atual = cabeca;
+        ListaDupla* atual = cabeca;
         while (atual->proximo != cabeca && atual->proximo->dado.getNumVisualizacoes() > novoNodo->dado.getNumVisualizacoes()) {
             atual = atual->proximo;
         }
         // Realiza o encaixe e a costura de ponteiros duplos entre 'atual' e 'atual->proximo'
         novoNodo->proximo = atual->proximo;
-        novoNodo->anterior = atual;
-        atual->proximo->anterior = novoNodo;
+        novoNodo->ant = atual;
+        atual->proximo->ant = novoNodo;
         atual->proximo = novoNodo;
         tamanho++;
     }
@@ -125,7 +125,7 @@ void RankingVisualizacoes::registrarVisualizacao(Conteudo c) {
 /**
  * Renderiza a interface do ranking simulando uma tela de carrossel interativo.
  */
-void RankingVisualizacoes::imprimirCarrossel(NodoDuplo*& noAtual, char direcao) const {
+void RankingVisualizacoes::imprimirCarrossel(ListaDupla*& noAtual, char direcao) const {
     if (cabeca == nullptr) {
         cout << "Ranking vazio." << endl;
         return;
@@ -137,13 +137,13 @@ void RankingVisualizacoes::imprimirCarrossel(NodoDuplo*& noAtual, char direcao) 
         if (direcao == 'D' || direcao == 'd') {
             noAtual = noAtual->proximo;
         } else if (direcao == 'E' || direcao == 'e') {
-            noAtual = noAtual->anterior;
+            noAtual = noAtual->ant;
         }
     }
 
     // Varre sequencialmente o ranking para calcular de forma exata a posição ordinal (#) do registro ativo
     int posicao = 1;
-    NodoDuplo* buscaPosicao = cabeca;
+    ListaDupla* buscaPosicao = cabeca;
     while (buscaPosicao != noAtual) {
         posicao++;
         buscaPosicao = buscaPosicao->proximo;
@@ -160,6 +160,6 @@ void RankingVisualizacoes::imprimirCarrossel(NodoDuplo*& noAtual, char direcao) 
     cout << "[E] Voltar | [D] Avancar | [M] Menu Principal" << endl;
 }
 
-NodoDuplo* RankingVisualizacoes::getCabeca() const {
+ListaDupla* RankingVisualizacoes::getCabeca() const {
     return cabeca;
 }
