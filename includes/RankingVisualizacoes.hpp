@@ -1,25 +1,18 @@
 #ifndef RANKINGVISUALIZACOES_HPP
 #define RANKINGVISUALIZACOES_HPP
 
-#include "Conteudo.hpp"
-#include "ListaDupla.hpp"
+#include "ListaDupla.hpp" 
 
-#define LIMITE_RANKING 5
+const int LIMITE_RANKING = 10;
 
-class RankingVisualizacoes {
-private:
-    nodo2* cabeca;
-    int tamanho; 
-
-    void removerUltimo(); 
-
+class RankingVisualizacoes : public ListaDupla {
 public:
     RankingVisualizacoes();
-    ~RankingVisualizacoes();
 
-    void registrarVisualizacao(Conteudo c);
-    void imprimirCarrossel(nodo2* &noAtual, char direcao) const; 
-    nodo2* getCabeca() const;
+    // Sobrescreve o método de inserção com a palavra-chave override
+    void inserir(Conteudo c) override;
+    
+    void imprimirCarrossel(nodo2*& noAtual, char direcao) const;
 };
 
 #endif // RANKINGVISUALIZACOES_HPP

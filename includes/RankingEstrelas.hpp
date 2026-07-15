@@ -1,25 +1,22 @@
 #ifndef RANKINGESTRELAS_HPP
 #define RANKINGESTRELAS_HPP
 
-#include "Conteudo.hpp"
+#include "ListaDupla.hpp" 
 
-class ListaDupla; 
+const int LIMITE_RANKING_NOTAS = 5;
 
-#define LIMITE_RANKING_NOTAS 5
-
-class RankingEstrelas {
+// RankingEstrelas herda publicamente os atributos e métodos de ListaDupla
+class RankingEstrelas : public ListaDupla {
 private:
-    nodo2* cabeca;
-    int tamanho;
-    void removerUltimo();
+    // A classe pai (ListaDupla) já tem: nodo2* inicio, nodo2* atual, int tamanho
 
 public:
     RankingEstrelas();
-    ~RankingEstrelas();
-
-    void registrarAvaliacao(Conteudo c);
-    void imprimirCarrossel(ListaDupla*& noAtual, char direcao) const;
-    ListaDupla* getCabeca() const;
+    
+    // Sobrescreve o método de inserção com a palavra-chave override
+    void inserir(Conteudo c) override;
+    
+    void imprimirCarrossel(nodo2*& noAtual, char direcao) const;
 };
 
 #endif // RANKINGESTRELAS_HPP
