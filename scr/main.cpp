@@ -22,6 +22,7 @@ void cadastrar_filme();
 void carregar_dados_iniciais();
 void salvar_dados_catalogo();
 void assistirAvaliar();
+void ver_filmes();
 
 // Instâncias Globais do Sistema
 Arvore quiz;
@@ -30,14 +31,6 @@ Estatisticas geradorEstatisticas;
 
 int main(){
     carregar_dados_iniciais();
-    cout << "=== TESTE DE CARREGAMENTO ===" << endl;
-    if (catalogo.getCabeca() == nullptr) {
-        cout << "ERRO CRITICO: O catalogo continua VAZIO depois de carregar!" << endl;
-    } else {
-        cout << "SUCESSO: O catalogo tem dados! Primeiro item: " << catalogo.getCabeca()->dado.getNome() << endl;
-    }
-    cout << "=============================" << endl;
-    system("pause");
     menu_geral();
     return 0;
 }
@@ -135,6 +128,7 @@ void menu_user() {
         cout << "\t\t--- MENU DO USUARIO ---\n\n"
              << "1 - Responder quiz de recomendacao\n"
              << "2 - Assistir e Avaliar um Conteudo\n"
+             << "3 - Ver todos os filmes\n"
              << "0 - Voltar.\n\n"
              << "\tResposta: ";
         cin >> op;
@@ -147,6 +141,8 @@ void menu_user() {
             case 2:
                 assistirAvaliar();
                 break;
+            case 3:
+                ver_filmes();
             case 0:
                 break;
             default:
@@ -224,7 +220,7 @@ void carregar_dados_iniciais() {
     while (getline(arquivo, linha)) {
 
         // Limpeza rápida para ignorar linhas vazias no arquivo txt
-        while (!linha.empty() && (linha.back() == '\r' || linha.back() == '\n')) { 
+        while (!linha.empty() && (linha.back() == '\r' || linha.back() == '\n')) {
             linha.pop_back();
         }
         if (linha.empty()) {
@@ -276,7 +272,7 @@ void carregar_dados_iniciais() {
  */
 void salvar_dados_catalogo() {
     ofstream arquivo("data/catalogo.txt", ios::out | ios::trunc);
-    
+
     if (arquivo.is_open()) {
         Nodo* atual = catalogo.getCabeca();
         while (atual != nullptr) {
@@ -286,9 +282,9 @@ void salvar_dados_catalogo() {
                     << static_cast<int>(atual->dado.getGenero()) << ";"
                     << atual->dado.getAnoLancamento() << ";"
                     << atual->dado.getNumVisualizacoes() << ";"
-                    << atual->dado.getSomaEstrelas() << ";" 
+                    << atual->dado.getSomaEstrelas() << ";"
                     << atual->dado.getTotalAvaliacoes() << "\n";
-            
+
             atual = atual->proximo;
         }
         arquivo.close();
@@ -316,7 +312,7 @@ void assistirAvaliar(){
         if (atual->dado.getNome() == nomeBusca) {
             // Incrementa o número de visualizações do nó na memória RAM
             atual->dado.incrementarVisualizacao();
-            
+
             // Chama o fluxo de inserção de notas em loop robusto do seu Conteudo.cpp
             atual->dado.avaliarConteudo();
 
@@ -334,4 +330,97 @@ void assistirAvaliar(){
         cout << "\nFilme nao encontrado no catalogo.\n";
 
     system("pause");
+}
+
+#include <iostream>
+#include <string>
+#include <iomanip> // Para formatar a média com 2 casas decimais
+
+using namespace std;
+
+// Função auxiliar para contar quantos elementos existem no catálogo
+int contarElementos(Lista &l) {
+    int cont = 0;
+    Nodo* atual = l.getCabeca();
+    while (atual != nullptr) {
+        cont++;
+        atual = atual->proximo;
+    }
+    return cont;
+}
+
+void ver_filmes() {
+    // 1. Em vez de carregar do array, pegamos o tamanho real da nossa lista de catálogo
+    int qtd = contarElementos(catalogo);
+
+    if (qtd == 0) {
+        cout << "\nNenhum filme cadastrado.\n" << endl;
+        return;
+    }
+
+    int por_pagina = 5;
+    int pagina = 0;
+    char op; // Mudamos para char para aceitar '<', '>' e '0' sem quebrar o cin!
+
+    while (true) {
+        system("cls"); // Limpa a tela para a paginação ficar bonita
+
+        int inicio = pagina * por_pagina;
+
+        cout << "\n--- Filmes (Pagina " << pagina + 1 << ") ---\n" << endl;
+
+        // 2. Avança o ponteiro até o primeiro filme da página atual
+        Nodo* atual = catalogo.getCabeca();
+        for (int i = 0; i < inicio && atual != nullptr; i++) {
+            atual = atual->proximo;
+        }
+
+        // 3. Exibe até 5 mídias a partir do ponto que paramos
+        int exibidos = 0;
+        Nodo* aux = atual;
+        while (aux != nullptr && exibidos < por_pagina) {
+            Conteudo midia = aux->dado;
+
+            // Calcula a média das estrelas de forma segura
+            double media = 0.0;
+            if (midia.getTotalAvaliacoes() > 0) {
+                media = midia.getSomaEstrelas() / midia.getTotalAvaliacoes();
+            }
+
+            // Mostra o índice global do filme (inicio + exibidos + 1)
+            cout << (inicio + exibidos + 1) << " - " << midia.getNome();
+            cout << fixed << setprecision(2) << "   Media: " << media << "\n" << endl;
+
+            aux = aux->proximo;
+            exibidos++;
+        }
+
+        // Menu de navegação intuitivo
+        cout << "\n[<] Anterior  [>] Proxima  [0] Voltar\n";
+        cout << "Opcao: ";
+        cin >> op;
+
+        switch (op) {
+            case '<':
+                if (pagina > 0) {
+                    pagina--;
+                }
+                break;
+
+            case '>':
+                // Verifica se existe uma próxima página calculando se o próximo índice inicial está dentro do limite
+                if ((pagina + 1) * por_pagina < qtd) {
+                    pagina++;
+                }
+                break;
+
+            case '0':
+                return;
+
+            default:
+                cout << "\nOpcao invalida. Use '<', '>' ou '0'." << endl;
+                system("pause");
+                break;
+        }
+    }
 }

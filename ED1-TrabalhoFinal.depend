@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1784160847 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\conteudo.cpp
+1784163939 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\conteudo.cpp
 	"../includes/Conteudo.hpp"
 	<iostream>
 
@@ -22,14 +22,15 @@
 	"../includes/Lista.hpp"
 	<iostream>
 
-1784142943 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\listadupla.cpp
+1784165506 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\listadupla.cpp
 	"../includes/ListaDupla.hpp"
 	<iostream>
+	<iomanip>
 
 1784142943 c:\users\napol\documents\github\ed1-trabalhofinal\includes\listadupla.hpp
 	"Conteudo.hpp"
 
-1784160007 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\main.cpp
+1784165710 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\main.cpp
 	<iostream>
 	<fstream>
 	<string>
@@ -41,6 +42,9 @@
 	"../includes/RankingEstrelas.hpp"
 	"../includes/RankingVisualizacoes.hpp"
 	"../includes/Estatisticas.hpp"
+	<iostream>
+	<string>
+	<iomanip>
 
 1784155966 c:\users\napol\documents\github\ed1-trabalhofinal\includes\arvore.hpp
 	<string>
@@ -54,12 +58,12 @@
 1784142943 c:\users\napol\documents\github\ed1-trabalhofinal\includes\rankingvisualizacoes.hpp
 	"ListaDupla.hpp"
 
-1784142943 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\rankingestrelas.cpp
+1784163956 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\rankingestrelas.cpp
 	"../includes/RankingEstrelas.hpp"
 	<iostream>
 	<iomanip>
 
-1784142943 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\rankingvisualizacoes.cpp
+1784163956 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\rankingvisualizacoes.cpp
 	"../includes/RankingVisualizacoes.hpp"
 	<iostream>
 

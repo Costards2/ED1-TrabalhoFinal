@@ -72,7 +72,7 @@ void ListaDupla::remover() {
         return;
     }
     nodo2* aux = atual;
-    
+
     if (atual->prox == atual) {
         inicio = nullptr;
         atual = nullptr;
@@ -133,10 +133,10 @@ void menu(nodo2* atual) {
          << " | Genero: " << atual->dado.getGeneroString() << endl
          << " | Ano: " << atual->dado.getAnoLancamento() << endl
          << " | Views: " << atual->dado.getNumVisualizacoes() << endl
-         << " | Avaliacao: " << fixed << setprecision(1) << atual->dado.getMediaEstrelas() 
-         << " / 5.0 (" << atual->dado.getTotalAvaliacoes() << " votos)" << endl << endl; 
+         << " | Avaliacao: " << fixed << setprecision(1) << atual->dado.getMediaEstrelas()
+         << " / 5.0 (" << atual->dado.getTotalAvaliacoes() << " votos)" << endl << endl;
 
-    cout << "< - Ant \t> - Prox \ta - assistir\tx: sair" << endl;
+    cout << "\n[<] Anterior  [>] Proxima   [a] Assistir   [0] Voltar\n";
     cout << "Digite sua opcao: ";
 }
 
@@ -151,7 +151,7 @@ void ListaDupla::assistir() {
         cout << "Deseja avaliar?(S ou N): ";
         cin >> op;
         if (islower(op)) op = toupper(op);
-        
+
         switch (op) {
             case 'S':
                 atual->dado.avaliarConteudo();
