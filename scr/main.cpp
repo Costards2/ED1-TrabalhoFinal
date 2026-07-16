@@ -13,14 +13,17 @@
 
 using namespace std;
 
+// Protótipos das Funções
 void menu_geral();
 void menu_user();
 void menu_adm();
 bool validar_adm();
 void cadastrar_filme();
 void carregar_dados_iniciais();
+void salvar_dados_catalogo();
 void assistirAvaliar();
 
+// Instâncias Globais do Sistema
 Arvore quiz;
 Lista catalogo;
 Estatisticas geradorEstatisticas;
@@ -34,7 +37,7 @@ int main(){
         cout << "SUCESSO: O catalogo tem dados! Primeiro item: " << catalogo.getCabeca()->dado.getNome() << endl;
     }
     cout << "=============================" << endl;
-        system("pause");
+    system("pause");
     menu_geral();
     return 0;
 }
@@ -154,7 +157,6 @@ void menu_user() {
 
 /**
  * Fluxo de Criação e Cadastro de Novos Filmes/Séries.
- * Recolhe os dados estruturados, calcula o estado inicial de notas e salva
  */
 void cadastrar_filme() {
     system("cls");
@@ -191,24 +193,12 @@ void cadastrar_filme() {
     Tipo tipoSelecionado = static_cast<Tipo>(opTipo);
     Genero generoSelecionado = static_cast<Genero>(opGenero);
 
-    Conteudo novoConteudo(nome, tipoSelecionado, generoSelecionado, ano, 0, notaInicial, totalAvaliacoesIniciais);
+    // Registra a soma das notas (notaInicial * totalAvaliacoesIniciais) para o construtor do Conteudo
+    Conteudo novoConteudo(nome, tipoSelecionado, generoSelecionado, ano, 0, (notaInicial * totalAvaliacoesIniciais), totalAvaliacoesIniciais);
     catalogo.inserirConteudo(novoConteudo);
 
-    // Abre o arquivo de texto em modo de concatenação para acrescentar a nova linha no fim
-    ofstream arquivo("data/catalogo.txt", ios::app);
-    if (arquivo.is_open()) {
-        arquivo << nome << ";"
-                << opTipo << ";"
-                << opGenero << ";"
-                << ano << ";"
-                << 0 << ";"                  // Inicializa as visualizações em zero
-                << notaInicial << ";"        // Salva a soma das estrelas informada
-                << totalAvaliacoesIniciais   // Salva a quantidade de avaliações iniciais (0 ou 1)
-                << "\n";
-        arquivo.close();
-    } else {
-        cout << "\n[Aviso] O conteudo foi salvo na memoria, mas nao foi possivel gravar no arquivo 'catalogo.txt'.\n";
-    }
+    // Salva o catálogo inteiro atualizado de volta para o arquivo txt
+    salvar_dados_catalogo();
 
     cout << "\nConteudo \"" << nome << "\" cadastrado com sucesso!\n";
     cout << "Nota Registrada: " << novoConteudo.getMediaEstrelas() << " Estrelas (" << novoConteudo.getTotalAvaliacoes() << " avaliacoes)\n\n";
@@ -227,10 +217,10 @@ void carregar_dados_iniciais() {
         novoArquivo.close();
         return;
     }
-// Criamos uma string para guardar a linha inteira do arquivo
+
     string linha;
 
-    //Começa lendo a linha inteira
+    // Começa lendo a linha inteira
     while (getline(arquivo, linha)) {
 
         // Limpeza rápida para ignorar linhas vazias no arquivo txt
@@ -241,14 +231,13 @@ void carregar_dados_iniciais() {
             continue;
         }
 
-
         // Nós colocamos a linha limpa dentro do "dado" para podermos fatiar ela
         stringstream dado(linha);
 
         string nome;
         string strTipo, strGenero, strAno, strViews, strSomaEstrelas, strTotalAvaliacoes;
 
-        //Agora usamos "dado" pra separar e atribuir cada artributo
+        // Agora usamos "dado" pra separar e atribuir cada atributo
         getline(dado, nome, ';');
         getline(dado, strTipo, ';');
         getline(dado, strGenero, ';');
@@ -257,14 +246,11 @@ void carregar_dados_iniciais() {
         getline(dado, strSomaEstrelas, ';');
         getline(dado, strTotalAvaliacoes); // Lê o resto da linha até o final
 
-        // TESTE LOCAL TEMPORÁRIO
-        cout << "DEBUG LEITURA BRUTA: nome_lido = [" << nome << "] | tipo = [" << strTipo << "] | genero = [" << strGenero << "]" << endl;
-
         // Se o nome começar com quebra de linha ou espaços invisíveis, limpa
         while (!nome.empty() && (nome.front() == '\n' || nome.front() == '\r' || nome.front() == ' ' || (unsigned char)nome.front() > 127)) {
             nome.erase(0, 1);
         }
-        //Se as strings vierem vazias por algum erro de leitura, pula a linha
+        // Se as strings vierem vazias por algum erro de leitura, pula a linha
         if (strTipo.empty() || strGenero.empty() || strAno.empty() || strViews.empty()) {
             continue;
         }
@@ -284,6 +270,37 @@ void carregar_dados_iniciais() {
     arquivo.close();
 }
 
+/**
+ * Sobrescreve o arquivo "catalogo.txt" com o estado atual da lista em memória RAM
+ */
+void salvar_dados_catalogo() {
+    ofstream arquivo("data/catalogo.txt", ios::out | ios::trunc);
+    
+    if (arquivo.is_open()) {
+        Nodo* atual = catalogo.getCabeca();
+        while (atual != nullptr) {
+            // Importante: Salvamos a soma total das estrelas obtida multiplicando a média pelo total de avaliações
+            double somaEstrelas = atual->dado.getMediaEstrelas() * atual->dado.getTotalAvaliacoes();
+
+            arquivo << atual->dado.getNome() << ";"
+                    << static_cast<int>(atual->dado.getTipo()) << ";"
+                    << static_cast<int>(atual->dado.getGenero()) << ";"
+                    << atual->dado.getAnoLancamento() << ";"
+                    << atual->dado.getNumVisualizacoes() << ";"
+                    << somaEstrelas << ";" 
+                    << atual->dado.getTotalAvaliacoes() << "\n";
+            
+            atual = atual->proximo;
+        }
+        arquivo.close();
+    } else {
+        cout << "\n[Erro] Nao foi possivel gravar as atualizacoes no arquivo de catalogo.\n";
+    }
+}
+
+/**
+ * Encontra, incrementa visualizações e avalia um título.
+ */
 void assistirAvaliar(){
     string nomeBusca;
 
@@ -303,15 +320,18 @@ void assistirAvaliar(){
             atual->dado.incrementarVisualizacao();
             atual->dado.avaliarConteudo();
 
+            // Sincroniza a memória de forma persistente no arquivo de texto
+            salvar_dados_catalogo();
+
             cout << "\nSucesso! Filme assistido e avaliado.\n";
             encontrado = true;
             break;
         }
 
         atual = atual->proximo;
-        }
-        if (!encontrado)
-            cout << "\nFilme nao encontrado no catalogo.\n";
+    }
+    if (!encontrado)
+        cout << "\nFilme nao encontrado no catalogo.\n";
 
-        system("pause");
+    system("pause");
 }
