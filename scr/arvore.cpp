@@ -44,8 +44,7 @@ nodo* Arvore::criar(ifstream& arq) {
     }
 
     nodo* novo = new nodo();
-    novo->tipo = tipo[0]; // Agora é 100% garantido que tipo[0] é apenas 'P' ou 'F'
-
+    novo->tipo = tipo[0]; 
     getline(arq, novo->texto);
 
     // Remove qualquer '\r' ou '\n' do final do texto da pergunta/folha
@@ -120,7 +119,7 @@ void Arvore::montarPref(Preferencia pref, Lista &catalogo, ListaDupla &l){
     while (atualCatalogo != nullptr) {
         Conteudo midia = atualCatalogo->dado;
 
-        // CORREÇÃO: Convertendo explicitamente os enums retornados para 'int' usando static_cast
+        // Convertendo explicitamente os enums retornados para 'int' usando static_cast
         int midiaTipo = static_cast<int>(midia.getTipo());
         int midiaGenero = static_cast<int>(midia.getGenero());
 
