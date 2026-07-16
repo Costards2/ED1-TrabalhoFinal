@@ -10,7 +10,7 @@ using namespace std;
 // Construtor: Abre o arquivo e chama o criar para iniciar a raiz
 Arvore::Arvore() {
     ifstream arq;
-    arq.open("data/nosArvores.txt");
+    arq.open("data/nosArvore.txt");
     if (arq.is_open()) {
         this->raiz = criar(arq);
         arq.close();
@@ -21,24 +21,38 @@ Arvore::Arvore() {
 }
 
 // Reconstrói a árvore de forma recursiva vinda do arquivo txt
-nodo* Arvore::criar(ifstream& arq){
-
-    // Checa pra ver se o arq abriu realmente
-    if(!arq.is_open()) return nullptr;
+nodo* Arvore::criar(ifstream& arq) {
+    if (!arq.is_open()) return nullptr;
 
     string tipo;
+    if (!getline(arq, tipo, ';')) {
+        return nullptr;
+    }
 
-    // Checa se o arquivo terminou
-    if(!getline(arq, tipo, ';'))return nullptr;
-    
-    // Checa se é um nó vazio
-    if(tipo == "null")return nullptr;
+    // --- LIMPEZA DE CARACTERES INVISÍVEIS ---
+    // Remove qualquer '\r' ou '\n' que possa ter vindo na string 'tipo'
+    while (!tipo.empty() && (tipo.back() == '\r' || tipo.back() == '\n')) {
+        tipo.pop_back();
+    }
+    while (!tipo.empty() && (tipo.front() == '\r' || tipo.front() == '\n')) {
+        tipo.erase(0, 1);
+    }
 
-    // Criando um novo nó
+    if (tipo == "null" || tipo.empty()) {
+
+        return nullptr;
+    }
+
     nodo* novo = new nodo();
+    novo->tipo = tipo[0]; // Agora é 100% garantido que tipo[0] é apenas 'P' ou 'F'
 
-    novo->tipo = tipo[0];
     getline(arq, novo->texto);
+
+    // Remove qualquer '\r' ou '\n' do final do texto da pergunta/folha
+    while (!novo->texto.empty() && (novo->texto.back() == '\r' || novo->texto.back() == '\n')) {
+        novo->texto.pop_back();
+    }
+
 
     novo->nao = criar(arq);
     novo->sim = criar(arq);
@@ -47,7 +61,7 @@ nodo* Arvore::criar(ifstream& arq){
 }
 
 // Faz as perguntas do quiz navegando pelos ponteiros de acordo com o usuário
-ListaDupla Arvore::percorrer(Lista &catalogo){
+void Arvore::percorrer(Lista &catalogo, ListaDupla &l){
 
     nodo* atual = raiz;
 
@@ -61,8 +75,16 @@ ListaDupla Arvore::percorrer(Lista &catalogo){
     // Percorre a árvore de acordo com as escolhas do usuário
     // até chegar na folha com as informações de preferência
     while(atual->tipo == 'P'){
-        
+
         cout << atual->texto << endl;
+
+        if (atual->sim == nullptr) {
+            cout << ">>> AVISO: O ponteiro SIM de '" << atual->texto << "' eh NULL! Se voce responder S, vai travar." << endl;
+        }
+        if (atual->nao == nullptr) {
+            cout << ">>> AVISO: O ponteiro NAO de '" << atual->texto << "' eh NULL! Se voce responder N, vai travar." << endl;
+        }
+
         cin >> op;
         if (islower(op))
             op = toupper(op);
@@ -83,12 +105,11 @@ ListaDupla Arvore::percorrer(Lista &catalogo){
 
     // Converter: converte texto do atual para uma struct de preferencia
     // montarPref: Usa a struct pra montar a lista
-    return montarPref(converter(atual), catalogo);
+    montarPref(converter(atual), catalogo, l);
 }
 
 // Preenche a ListaDupla varrendo o catálogo original com os filtros da folha
-ListaDupla Arvore::montarPref(Preferencia pref, Lista &catalogo){
-    ListaDupla l;
+void Arvore::montarPref(Preferencia pref, Lista &catalogo, ListaDupla &l){
 
     system("cls");
     cout << "Montando sua lista..." << endl;
@@ -107,14 +128,13 @@ ListaDupla Arvore::montarPref(Preferencia pref, Lista &catalogo){
         if (midiaTipo == pref.idTipo && midiaGenero == pref.idGenero) {
             l.inserir(midia); // Insere na nossa lista dupla de recomendação
         }
-        
+
         atualCatalogo = atualCatalogo->proximo; // Vai para o próximo item do catálogo
     }
 
     system("cls");
     cout << "Recomendando " << pref.texto << ":" << endl << endl;
 
-    return l;
 }
 
 // Converte a linha de texto da folha em dados numéricos limpos
@@ -122,11 +142,19 @@ Preferencia Arvore::converter(nodo* atual){
     Preferencia pref;
     stringstream dado(atual->texto);
     string tipo, genero;
-    
+
     // Lê cada parte do texto de atual separando por ";"
     getline(dado, pref.texto, ';');
     getline(dado, tipo, ';');
-    getline(dado, genero);
+    getline(dado, genero, ';');
+
+    // Remove qualquer '\r', '\n' ou espaço em branco que possa ter sobrado nas pontas
+    while (!tipo.empty() && (tipo.back() == '\r' || tipo.back() == '\n' || tipo.back() == ' ')) {
+        tipo.pop_back();
+    }
+    while (!genero.empty() && (genero.back() == '\r' || genero.back() == '\n' || genero.back() == ' ')) {
+        genero.pop_back();
+    }
 
     // Converte para int pq getline só lê string
     pref.idTipo = stoi(tipo);

@@ -1,0 +1,73 @@
+# depslib dependency file v1.0
+1784160847 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\conteudo.cpp
+	"../includes/Conteudo.hpp"
+	<iostream>
+
+1784057951 c:\users\napol\documents\github\ed1-trabalhofinal\includes\conteudo.hpp
+	<string>
+
+1784052855 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\estatisticas.cpp
+	"../includes/Estatisticas.hpp"
+	"../includes/Lista.hpp"
+	<iostream>
+	<iomanip>
+
+1783895588 c:\users\napol\documents\github\ed1-trabalhofinal\includes\estatisticas.hpp
+	<string>
+
+1784053151 c:\users\napol\documents\github\ed1-trabalhofinal\includes\lista.hpp
+	"Conteudo.hpp"
+
+1784160440 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\lista.cpp
+	"../includes/Lista.hpp"
+	<iostream>
+
+1784142943 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\listadupla.cpp
+	"../includes/ListaDupla.hpp"
+	<iostream>
+
+1784142943 c:\users\napol\documents\github\ed1-trabalhofinal\includes\listadupla.hpp
+	"Conteudo.hpp"
+
+1784160007 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\main.cpp
+	<iostream>
+	<fstream>
+	<string>
+	<cstring>
+	<sstream>
+	"../includes/Arvore.hpp"
+	"../includes/Conteudo.hpp"
+	"../includes/Lista.hpp"
+	"../includes/RankingEstrelas.hpp"
+	"../includes/RankingVisualizacoes.hpp"
+	"../includes/Estatisticas.hpp"
+
+1784155966 c:\users\napol\documents\github\ed1-trabalhofinal\includes\arvore.hpp
+	<string>
+	<fstream>
+	"ListaDupla.hpp"
+	"Lista.hpp"
+
+1784142943 c:\users\napol\documents\github\ed1-trabalhofinal\includes\rankingestrelas.hpp
+	"ListaDupla.hpp"
+
+1784142943 c:\users\napol\documents\github\ed1-trabalhofinal\includes\rankingvisualizacoes.hpp
+	"ListaDupla.hpp"
+
+1784142943 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\rankingestrelas.cpp
+	"../includes/RankingEstrelas.hpp"
+	<iostream>
+	<iomanip>
+
+1784142943 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\rankingvisualizacoes.cpp
+	"../includes/RankingVisualizacoes.hpp"
+	<iostream>
+
+1784158967 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\arvore.cpp
+	"../includes/Arvore.hpp"
+	"../includes/ListaDupla.hpp"
+	"../includes/Lista.hpp"
+	<string>
+	<sstream>
+	<iostream>
+

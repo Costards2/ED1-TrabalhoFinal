@@ -2,6 +2,7 @@
 #include <fstream>
 #include <string>
 #include <cstring>
+#include <sstream>
 
 #include "../includes/Arvore.hpp"
 #include "../includes/Conteudo.hpp"
@@ -17,14 +18,23 @@ void menu_user();
 void menu_adm();
 bool validar_adm();
 void cadastrar_filme();
-void carregar_dados_iniciais(); 
+void carregar_dados_iniciais();
+void assistirAvaliar();
 
 Arvore quiz;
 Lista catalogo;
-Estatisticas geradorEstatisticas; 
+Estatisticas geradorEstatisticas;
 
 int main(){
     carregar_dados_iniciais();
+    cout << "=== TESTE DE CARREGAMENTO ===" << endl;
+    if (catalogo.getCabeca() == nullptr) {
+        cout << "ERRO CRITICO: O catalogo continua VAZIO depois de carregar!" << endl;
+    } else {
+        cout << "SUCESSO: O catalogo tem dados! Primeiro item: " << catalogo.getCabeca()->dado.getNome() << endl;
+    }
+    cout << "=============================" << endl;
+        system("pause");
     menu_geral();
     return 0;
 }
@@ -33,7 +43,7 @@ int main(){
  * Menu Principal (Geral).
  */
 void menu_geral() {
-    int op = -1; 
+    int op = -1;
     do {
         system("cls"); // Limpa a tela do console para fins estéticos (Windows)
         cout << "\t\t--- MENU ---\n"
@@ -64,7 +74,7 @@ void menu_adm() {
         system("cls");
         cout << "\t\t--- MENU ADMINISTRADOR ---\n"
              << "1 - Cadastrar filmes;\n"
-             << "2 - Ver Estatisticas do Sistema;\n" 
+             << "2 - Ver Estatisticas do Sistema;\n"
              << "0 - Voltar.\n\n"
              << "--Resposta: ";
         cin >> op;
@@ -75,7 +85,7 @@ void menu_adm() {
             case 0: break;
             default: cout << "\n\t\tOpcao invalida. Tente novamente.\n"; system("pause"); break;
         }
-    } while (op != 0); 
+    } while (op != 0);
 }
 
 /**
@@ -85,7 +95,7 @@ bool validar_adm() {
     FILE* adm;
     char senha_adm[20];
     char senha[20];
-    
+
     // Tenta abrir o arquivo binário em modo de leitura
     adm = fopen("data/cadastro_adms.bin", "rb");
     if (adm == NULL) {
@@ -103,7 +113,7 @@ bool validar_adm() {
         cout << "\t\t-- Verificando ADM --\nSenha: "; cin >> senha;
         fread(&senha_adm, sizeof(senha_adm), 1, adm);
         fclose(adm);
-        
+
         // strcmp retorna 0 se as cadeias de caracteres forem idênticas
         if (strcmp(senha, senha_adm) == 0) return true;
         else { cout << "\nSenha incorreta.\n"; return false; }
@@ -120,31 +130,31 @@ void menu_user() {
     do {
         system("cls");
         cout << "\t\t--- MENU DO USUARIO ---\n\n"
-             << "1 - Responder quiz de recomendacao\n"  
-             << "2 - Assistir e Avaliar um Conteudo\n"       
+             << "1 - Responder quiz de recomendacao\n"
+             << "2 - Assistir e Avaliar um Conteudo\n"
              << "0 - Voltar.\n\n"
              << "\tResposta: ";
         cin >> op;
 
         switch (op) {
             case 1:
-                recomendacoes = quiz.percorrer(catalogo);
+                quiz.percorrer(catalogo, recomendacoes);
                 recomendacoes.visualizar();
                 break;
-            case 2: 
+            case 2:
                 assistirAvaliar();
                 break;
-            case 0: 
+            case 0:
                 break;
-            default: 
+            default:
                 cout << "\n\t\tOpcao invalida. Tente novamente.\n"; system("pause"); break;
         }
-    } while (op != 0); 
+    } while (op != 0);
 }
 
 /**
  * Fluxo de Criação e Cadastro de Novos Filmes/Séries.
- * Recolhe os dados estruturados, calcula o estado inicial de notas e salva 
+ * Recolhe os dados estruturados, calcula o estado inicial de notas e salva
  */
 void cadastrar_filme() {
     system("cls");
@@ -185,16 +195,16 @@ void cadastrar_filme() {
     catalogo.inserirConteudo(novoConteudo);
 
     // Abre o arquivo de texto em modo de concatenação para acrescentar a nova linha no fim
-    ofstream arquivo("../data/catalogo.txt", ios::app);
+    ofstream arquivo("data/catalogo.txt", ios::app);
     if (arquivo.is_open()) {
-        arquivo << nome << ";" 
-                << opTipo << ";" 
-                << opGenero << ";" 
-                << ano << ";" 
+        arquivo << nome << ";"
+                << opTipo << ";"
+                << opGenero << ";"
+                << ano << ";"
                 << 0 << ";"                  // Inicializa as visualizações em zero
                 << notaInicial << ";"        // Salva a soma das estrelas informada
                 << totalAvaliacoesIniciais   // Salva a quantidade de avaliações iniciais (0 ou 1)
-                << "\n";   
+                << "\n";
         arquivo.close();
     } else {
         cout << "\n[Aviso] O conteudo foi salvo na memoria, mas nao foi possivel gravar no arquivo 'catalogo.txt'.\n";
@@ -206,29 +216,58 @@ void cadastrar_filme() {
 }
 
 /**
- * Lê o arquivo em formato CSV delimitado por ponto e vírgula (;) 
+ * Lê o arquivo em formato CSV delimitado por ponto e vírgula (;)
  */
 void carregar_dados_iniciais() {
-    ifstream arquivo("../data/catalogo.txt");
-    
+    ifstream arquivo("data/catalogo.txt");
+
     // Se o arquivo não existir, cria um em branco para evitar erros futuros de execução
     if (!arquivo.is_open()) {
-        ofstream novoArquivo("../data/catalogo.txt");
+        ofstream novoArquivo("data/catalogo.txt");
         novoArquivo.close();
         return;
     }
-    
-    string nome;
-    string strTipo, strGenero, strAno, strViews, strSomaEstrelas, strTotalAvaliacoes;
-    
-    // Realiza a leitura tokenizada quebrando as variáveis a partir do caractere delimitador ';'
-    while (getline(arquivo, nome, ';')) {
-        getline(arquivo, strTipo, ';');
-        getline(arquivo, strGenero, ';');
-        getline(arquivo, strAno, ';');
-        getline(arquivo, strViews, ';');
-        getline(arquivo, strSomaEstrelas, ';');
-        getline(arquivo, strTotalAvaliacoes); // O último campo não leva delimitador, pois termina com a quebra de linha ('\n')    
+// Criamos uma string para guardar a linha inteira do arquivo
+    string linha;
+
+    //Começa lendo a linha inteira
+    while (getline(arquivo, linha)) {
+
+        // Limpeza rápida para ignorar linhas vazias no arquivo txt
+        while (!linha.empty() && (linha.back() == '\r' || linha.back() == '\n')) {
+            linha.pop_back();
+        }
+        if (linha.empty()) {
+            continue;
+        }
+
+
+        // Nós colocamos a linha limpa dentro do "dado" para podermos fatiar ela
+        stringstream dado(linha);
+
+        string nome;
+        string strTipo, strGenero, strAno, strViews, strSomaEstrelas, strTotalAvaliacoes;
+
+        //Agora usamos "dado" pra separar e atribuir cada artributo
+        getline(dado, nome, ';');
+        getline(dado, strTipo, ';');
+        getline(dado, strGenero, ';');
+        getline(dado, strAno, ';');
+        getline(dado, strViews, ';');
+        getline(dado, strSomaEstrelas, ';');
+        getline(dado, strTotalAvaliacoes); // Lê o resto da linha até o final
+
+        // TESTE LOCAL TEMPORÁRIO
+        cout << "DEBUG LEITURA BRUTA: nome_lido = [" << nome << "] | tipo = [" << strTipo << "] | genero = [" << strGenero << "]" << endl;
+
+        // Se o nome começar com quebra de linha ou espaços invisíveis, limpa
+        while (!nome.empty() && (nome.front() == '\n' || nome.front() == '\r' || nome.front() == ' ' || (unsigned char)nome.front() > 127)) {
+            nome.erase(0, 1);
+        }
+        //Se as strings vierem vazias por algum erro de leitura, pula a linha
+        if (strTipo.empty() || strGenero.empty() || strAno.empty() || strViews.empty()) {
+            continue;
+        }
 
         // Converte as variáveis que vieram como strings brutas de volta para os seus tipos de dados nativos
         Tipo tipo = static_cast<Tipo>(stoi(strTipo));
@@ -252,7 +291,7 @@ void assistirAvaliar(){
     cout << "Digite o nome exato do filme que deseja assistir: ";
     cin.ignore(); // Limpa o buffer de entrada do caractere '\n' deixado pelo cin anterior
     getline(cin, nomeBusca); // Captura nomes compostos com espaços de forma correta
-                
+
     // Algoritmo de Busca Sequencial nativo sobre a estrutura de lista encadeada simples
     Nodo* atual = catalogo.getCabeca();
     bool encontrado = false;
@@ -260,19 +299,19 @@ void assistirAvaliar(){
     while (atual != nullptr) {
         if (atual->dado.getNome() == nomeBusca) {
             cout << "\nInserindo nota de avaliacao (1.0 a 5.0): ";
-                        
+
             atual->dado.incrementarVisualizacao();
             atual->dado.avaliarConteudo();
-                        
+
             cout << "\nSucesso! Filme assistido e avaliado.\n";
             encontrado = true;
-            break; 
+            break;
         }
 
         atual = atual->proximo;
         }
-        if (!encontrado) 
+        if (!encontrado)
             cout << "\nFilme nao encontrado no catalogo.\n";
-            
+
         system("pause");
 }

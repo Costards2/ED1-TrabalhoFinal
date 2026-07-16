@@ -6,34 +6,70 @@ P;Prefere Comedia?
 P;Prefere Drama?
 P;Prefere Terror?
 P;Prefere Ficcao Cientifica?
-F;Outro tipo de conteudo, genero variado;4;5
-F;Outro tipo de conteudo de Ficcao Cientifica;4;4
-F;Outro tipo de conteudo de Terror;4;3
-F;Outro tipo de conteudo de Drama;4;2
-F;Outro tipo de conteudo de Comedia;4;1
-F;Outro tipo de conteudo de Acao;4;0
+F;Outro tipo de conteudo, genero variado;4;5;
+null;
+null;
+F;Outro tipo de conteudo de Ficcao Cientifica;4;4;
+null;
+null;
+F;Outro tipo de conteudo de Terror;4;3;
+null;
+null;
+F;Outro tipo de conteudo de Drama;4;2;
+null;
+null;
+F;Outro tipo de conteudo de Comedia;4;1;
+null;
+null;
+F;Outro tipo de conteudo de Acao;4;0;
+null;
+null;
 P;Prefere Acao?
 P;Prefere Comedia?
 P;Prefere Drama?
 P;Prefere Terror?
 P;Prefere Ficcao Cientifica?
-F;Animes de genero variado;3;5
-F;Animes de Ficcao Cientifica;3;4
-F;Animes de Terror;3;3
-F;Animes de Drama;3;2
-F;Animes de Comedia;3;1
-F;Animes de Acao;3;0
+F;Animes de genero variado;3;5;
+null;
+null;
+F;Animes de Ficcao Cientifica;3;4;
+null;
+null;
+F;Animes de Terror;3;3;
+null;
+null;
+F;Animes de Drama;3;2;
+null;
+null;
+F;Animes de Comedia;3;1;
+null;
+null;
+F;Animes de Acao;3;0;
+null;
+null;
 P;Prefere Acao?
 P;Prefere Comedia?
 P;Prefere Drama?
 P;Prefere Terror?
 P;Prefere Ficcao Cientifica?
-F;Series de genero variado;2;5
-F;Series de Ficcao Cientifica;2;4
-F;Series de Terror;2;3
-F;Series de Drama;2;2
-F;Series de Comedia;2;1
-F;Series de Acao;2;0
+F;Series de genero variado;2;5;
+null;
+null;
+F;Series de Ficcao Cientifica;2;4;
+null;
+null;
+F;Series de Terror;2;3;
+null;
+null;
+F;Series de Drama;2;2;
+null;
+null;
+F;Series de Comedia;2;1;
+null;
+null;
+F;Series de Acao;2;0;
+null;
+null;
 P;Gosta de Filmes?
 P;Gosta de Documentários?
 P;Prefere Acao?
@@ -41,31 +77,67 @@ P;Prefere Comedia?
 P;Prefere Drama?
 P;Prefere Terror?
 P;Prefere Ficcao Cientifica?
-F;Outro tipo de conteudo, genero variado;4;5
-F;Outro tipo de conteudo de Ficcao Cientifica;4;4
-F;Outro tipo de conteudo de Terror;4;3
-F;Outro tipo de conteudo de Drama;4;2
-F;Outro tipo de conteudo de Comedia;4;1
-F;Outro tipo de conteudo de Acao;4;0
+F;Outro tipo de conteudo, genero variado;4;5;
+null;
+null;
+F;Outro tipo de conteudo de Ficcao Cientifica;4;4;
+null;
+null;
+F;Outro tipo de conteudo de Terror;4;3;
+null;
+null;
+F;Outro tipo de conteudo de Drama;4;2;
+null;
+null;
+F;Outro tipo de conteudo de Comedia;4;1;
+null;
+null;
+F;Outro tipo de conteudo de Acao;4;0;
+null;
+null;
 P;Prefere Acao?
 P;Prefere Comedia?
 P;Prefere Drama?
 P;Prefere Terror?
 P;Prefere Ficcao Cientifica?
-F;Documentarios de genero variado;1;5
-F;Documentarios de Ficcao Cientifica;1;4
-F;Documentarios de Terror;1;3
-F;Documentarios de Drama;1;2
-F;Documentarios de Comedia;1;1
-F;Documentarios de Acao;1;0
+F;Documentarios de genero variado;1;5;
+null;
+null;
+F;Documentarios de Ficcao Cientifica;1;4;
+null;
+null;
+F;Documentarios de Terror;1;3;
+null;
+null;
+F;Documentarios de Drama;1;2;
+null;
+null;
+F;Documentarios de Comedia;1;1;
+null;
+null;
+F;Documentarios de Acao;1;0;
+null;
+null;
 P;Prefere Acao?
 P;Prefere Comedia?
 P;Prefere Drama?
 P;Prefere Terror?
 P;Prefere Ficcao Cientifica?
-F;Filmes de genero variado;0;5
-F;Filmes de Ficcao Cientifica;0;4
-F;Filmes de Terror;0;3
-F;Filmes de Drama;0;2
-F;Filmes de Comedia;0;1
-F;Filmes de Acao;0;0
+F;Filmes de genero variado;0;5;
+null;
+null;
+F;Filmes de Ficcao Cientifica;0;4;
+null;
+null;
+F;Filmes de Terror;0;3;
+null;
+null;
+F;Filmes de Drama;0;2;
+null;
+null;
+F;Filmes de Comedia;0;1;
+null;
+null;
+F;Filmes de Acao;0;0;
+null;
+null;

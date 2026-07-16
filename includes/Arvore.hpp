@@ -22,17 +22,17 @@ struct nodo {
 };
 
 class Arvore {
-private:
+public:
     nodo* raiz;
 
     // Métodos auxiliares privados
     nodo* criar(std::ifstream& arq);
     Preferencia converter(nodo* atual);
-    ListaDupla montarPref(Preferencia pref, Lista &catalogo);
+    void montarPref(Preferencia pref, Lista &catalogo, ListaDupla &l);
 
 public:
     Arvore();
-    ListaDupla percorrer(Lista &catalogo);
+    void percorrer(Lista &catalogo, ListaDupla &l);
 };
 
 #endif // ARVORE_HPP

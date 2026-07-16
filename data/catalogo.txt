@@ -3,3 +3,4 @@ As Branquelas;0;1;2004;90;378.0;90
 Stranger Things;1;4;2016;210;945.0;210
 Breaking Bad;1;2;2008;300;1470.0;300
 Rei Leão ;0;5;1994;0;5;1
+Minha mae e uma peca;0;1;2013;0;4.3;1
