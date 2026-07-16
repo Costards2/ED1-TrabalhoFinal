@@ -3,6 +3,7 @@
 #include <string>
 #include <cstring>
 #include <sstream>
+#include <iomanip> // Para formatar a média com casas decimais
 
 #include "../includes/Arvore.hpp"
 #include "../includes/Conteudo.hpp"
@@ -23,6 +24,7 @@ void carregar_dados_iniciais();
 void salvar_dados_catalogo();
 void assistirAvaliar();
 void ver_filmes();
+int contarElementos(Lista &l);
 
 // Instâncias Globais do Sistema
 Arvore quiz;
@@ -121,7 +123,6 @@ bool validar_adm() {
  */
 void menu_user() {
     int op = -1;
-    ListaDupla recomendacoes;
 
     do {
         system("cls");
@@ -129,20 +130,68 @@ void menu_user() {
              << "1 - Responder quiz de recomendacao\n"
              << "2 - Assistir e Avaliar um Conteudo\n"
              << "3 - Ver todos os filmes\n"
+             << "4 - Ver Ranking de Visualizacoes (Mais vistos)\n"
+             << "5 - Ver Ranking de Estrelas (Mais avaliados)\n"
              << "0 - Voltar.\n\n"
              << "\tResposta: ";
         cin >> op;
 
         switch (op) {
-            case 1:
+            case 1: {
+                // Instanciamos uma lista limpa para cada execução do quiz, evitando acúmulo de duplicatas
+                ListaDupla recomendacoes;
                 quiz.percorrer(catalogo, recomendacoes);
                 recomendacoes.visualizar();
                 break;
+            }
             case 2:
                 assistirAvaliar();
                 break;
             case 3:
                 ver_filmes();
+                break; 
+            case 4: {
+                system("cls");
+                RankingVisualizacoes rVisualizacoes;
+                
+                // Popula o ranking a partir do catálogo original
+                Nodo* atual = catalogo.getCabeca();
+                while (atual != nullptr) {
+                    rVisualizacoes.inserir(atual->dado);
+                    atual = atual->proximo;
+                }
+
+                // Inicia o carrossel interativo de navegação do ranking
+                nodo2* navegador = nullptr;
+                char opRank = ' ';
+                do {
+                    system("cls");
+                    rVisualizacoes.imprimirCarrossel(navegador, opRank);
+                    cin >> opRank;
+                } while (opRank != 'M' && opRank != 'm');
+                break;
+            }
+            case 5: {
+                system("cls");
+                RankingEstrelas rEstrelas;
+
+                // Popula o ranking a partir do catálogo original
+                Nodo* atual = catalogo.getCabeca();
+                while (atual != nullptr) {
+                    rEstrelas.inserir(atual->dado);
+                    atual = atual->proximo;
+                }
+
+                // Inicia o carrossel interativo de navegação do ranking
+                nodo2* navegador = nullptr;
+                char opRank = ' ';
+                do {
+                    system("cls");
+                    rEstrelas.imprimirCarrossel(navegador, opRank);
+                    cin >> opRank;
+                } while (opRank != 'M' && opRank != 'm');
+                break;
+            }
             case 0:
                 break;
             default:
@@ -332,12 +381,6 @@ void assistirAvaliar(){
     system("pause");
 }
 
-#include <iostream>
-#include <string>
-#include <iomanip> // Para formatar a média com 2 casas decimais
-
-using namespace std;
-
 // Função auxiliar para contar quantos elementos existem no catálogo
 int contarElementos(Lista &l) {
     int cont = 0;
@@ -349,18 +392,21 @@ int contarElementos(Lista &l) {
     return cont;
 }
 
+/**
+ * Exibe todos os filmes em páginas interativas.
+ */
 void ver_filmes() {
-    // 1. Em vez de carregar do array, pegamos o tamanho real da nossa lista de catálogo
     int qtd = contarElementos(catalogo);
 
     if (qtd == 0) {
         cout << "\nNenhum filme cadastrado.\n" << endl;
+        system("pause");
         return;
     }
 
     int por_pagina = 5;
     int pagina = 0;
-    char op; // Mudamos para char para aceitar '<', '>' e '0' sem quebrar o cin!
+    char op; 
 
     while (true) {
         system("cls"); // Limpa a tela para a paginação ficar bonita
@@ -369,13 +415,13 @@ void ver_filmes() {
 
         cout << "\n--- Filmes (Pagina " << pagina + 1 << ") ---\n" << endl;
 
-        // 2. Avança o ponteiro até o primeiro filme da página atual
+        // Avança o ponteiro até o primeiro filme da página atual
         Nodo* atual = catalogo.getCabeca();
         for (int i = 0; i < inicio && atual != nullptr; i++) {
             atual = atual->proximo;
         }
 
-        // 3. Exibe até 5 mídias a partir do ponto que paramos
+        // Exibe até 5 mídias a partir do ponto que paramos
         int exibidos = 0;
         Nodo* aux = atual;
         while (aux != nullptr && exibidos < por_pagina) {
@@ -396,7 +442,7 @@ void ver_filmes() {
         }
 
         // Menu de navegação intuitivo
-        cout << "\n[<] Anterior  [>] Proxima  [0] Voltar\n";
+        cout << "\n[<] Anterior   [>] Proxima   [0] Voltar\n";
         cout << "Opcao: ";
         cin >> op;
 
@@ -408,7 +454,7 @@ void ver_filmes() {
                 break;
 
             case '>':
-                // Verifica se existe uma próxima página calculando se o próximo índice inicial está dentro do limite
+                // Verifica se existe uma próxima página
                 if ((pagina + 1) * por_pagina < qtd) {
                     pagina++;
                 }
