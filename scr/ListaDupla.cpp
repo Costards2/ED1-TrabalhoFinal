@@ -1,5 +1,6 @@
 #include "../includes/ListaDupla.hpp"
 #include <iostream>
+#include <iomanip>
 
 using namespace std;
 
@@ -125,12 +126,15 @@ void ListaDupla::visualizar() {
     } while (true);
 }
 
+// Função auxiliar de renderização atualizada para mostrar as estrelas e votos
 void menu(nodo2* atual) {
     cout << "Nome: " << atual->dado.getNome() << endl
          << " | Tipo: " << atual->dado.getTipoString() << endl
          << " | Genero: " << atual->dado.getGeneroString() << endl
          << " | Ano: " << atual->dado.getAnoLancamento() << endl
-         << " | Views: " << atual->dado.getNumVisualizacoes() << endl << endl; 
+         << " | Views: " << atual->dado.getNumVisualizacoes() << endl
+         << " | Avaliacao: " << fixed << setprecision(1) << atual->dado.getMediaEstrelas() 
+         << " / 5.0 (" << atual->dado.getTotalAvaliacoes() << " votos)" << endl << endl; 
 
     cout << "< - Ant \t> - Prox \ta - assistir\tx: sair" << endl;
     cout << "Digite sua opcao: ";
