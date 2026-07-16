@@ -80,9 +80,9 @@ void RankingVisualizacoes::imprimirCarrossel(nodo2*& noAtual, char direcao) cons
     if (noAtual == nullptr) {
         noAtual = inicio;
     } else {
-        if (direcao == 'D' || direcao == 'd') {
+        if (direcao == '>' || direcao == '>') {
             noAtual = noAtual->prox;
-        } else if (direcao == 'E' || direcao == 'e') {
+        } else if (direcao == '<' || direcao == '<') {
             noAtual = noAtual->ant;
         }
     }
@@ -101,5 +101,5 @@ void RankingVisualizacoes::imprimirCarrossel(nodo2*& noAtual, char direcao) cons
     cout << "Genero: " << noAtual->dado.getGeneroString() << endl;
     cout << "Views: " << noAtual->dado.getNumVisualizacoes() << endl;
     cout << "========================================" << endl;
-    cout << "[E] Voltar | [D] Avancar | [M] Menu Principal" << endl;
+    cout << "[<] Voltar | [>] Avancar | [M] Menu Principal" << endl;
 }

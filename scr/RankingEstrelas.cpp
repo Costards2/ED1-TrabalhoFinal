@@ -92,9 +92,9 @@ void RankingEstrelas::imprimirCarrossel(nodo2*& noAtual, char direcao) const {
     if (noAtual == nullptr) {
         noAtual = inicio;
     } else {
-        if (direcao == 'D' || direcao == 'd') {
+        if (direcao == '>' || direcao == '>') {
             noAtual = noAtual->prox;
-        } else if (direcao == 'E' || direcao == 'e') {
+        } else if (direcao == '<' || direcao == '<') {
             noAtual = noAtual->ant;
         }
     }
@@ -115,5 +115,5 @@ void RankingEstrelas::imprimirCarrossel(nodo2*& noAtual, char direcao) const {
          << " / 5.0 (" << noAtual->dado.getTotalAvaliacoes() << " votos)" << endl;
     cout << "Views do Publico: " << noAtual->dado.getNumVisualizacoes() << endl;
     cout << "========================================" << endl;
-    cout << "[E] Voltar | [D] Avancar | [M] Menu Principal" << endl;
+    cout << "[<] Voltar | [>] Avancar | [M] Menu Principal" << endl;
 }
