@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1784160847 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\conteudo.cpp
+1784162715 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\conteudo.cpp
 	"../includes/Conteudo.hpp"
 	<iostream>
 
@@ -29,7 +29,7 @@
 1784142943 c:\users\napol\documents\github\ed1-trabalhofinal\includes\listadupla.hpp
 	"Conteudo.hpp"
 
-1784160007 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\main.cpp
+1784162715 source:c:\users\napol\documents\github\ed1-trabalhofinal\scr\main.cpp
 	<iostream>
 	<fstream>
 	<string>

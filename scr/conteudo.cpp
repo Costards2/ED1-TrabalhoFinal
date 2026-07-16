@@ -141,10 +141,13 @@ void Conteudo::avaliarConteudo() {
         if (estrelas >= 1.0 && estrelas <= 5.0) {
             somaEstrelas += estrelas; // Acumula o valor absoluto da nota dada
             totalAvaliacoes++;        // Registra que mais um voto válido foi computado
+            cout << totalAvaliacoes << endl << somaEstrelas;
+            system("pause");
             break;
         }
         else{
             cout << "Digite um numero valido";
+            system("pause");
         }
     }while(1);
 }

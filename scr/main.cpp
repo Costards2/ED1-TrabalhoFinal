@@ -27,14 +27,6 @@ Estatisticas geradorEstatisticas;
 
 int main(){
     carregar_dados_iniciais();
-    cout << "=== TESTE DE CARREGAMENTO ===" << endl;
-    if (catalogo.getCabeca() == nullptr) {
-        cout << "ERRO CRITICO: O catalogo continua VAZIO depois de carregar!" << endl;
-    } else {
-        cout << "SUCESSO: O catalogo tem dados! Primeiro item: " << catalogo.getCabeca()->dado.getNome() << endl;
-    }
-    cout << "=============================" << endl;
-        system("pause");
     menu_geral();
     return 0;
 }
@@ -257,8 +249,6 @@ void carregar_dados_iniciais() {
         getline(dado, strSomaEstrelas, ';');
         getline(dado, strTotalAvaliacoes); // Lê o resto da linha até o final
 
-        // TESTE LOCAL TEMPORÁRIO
-        cout << "DEBUG LEITURA BRUTA: nome_lido = [" << nome << "] | tipo = [" << strTipo << "] | genero = [" << strGenero << "]" << endl;
 
         // Se o nome começar com quebra de linha ou espaços invisíveis, limpa
         while (!nome.empty() && (nome.front() == '\n' || nome.front() == '\r' || nome.front() == ' ' || (unsigned char)nome.front() > 127)) {
