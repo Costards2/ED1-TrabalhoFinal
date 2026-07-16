@@ -224,7 +224,7 @@ void carregar_dados_iniciais() {
     while (getline(arquivo, linha)) {
 
         // Limpeza rápida para ignorar linhas vazias no arquivo txt
-        while (!linha.empty() && (linha.back() == '\r' || linha.back() == '\n')) {
+        while (!linha.empty() && (linha.back() == '\r' || linha.back() == '\n')) { 
             linha.pop_back();
         }
         if (linha.empty()) {
@@ -271,7 +271,8 @@ void carregar_dados_iniciais() {
 }
 
 /**
- * Sobrescreve o arquivo "catalogo.txt" com o estado atual da lista em memória RAM
+ * Sobrescreve o arquivo "catalogo.txt" com o estado atual da lista em memória RAM.
+ * Utiliza as propriedades e métodos oficiais do seu Conteudo.cpp.
  */
 void salvar_dados_catalogo() {
     ofstream arquivo("data/catalogo.txt", ios::out | ios::trunc);
@@ -279,15 +280,13 @@ void salvar_dados_catalogo() {
     if (arquivo.is_open()) {
         Nodo* atual = catalogo.getCabeca();
         while (atual != nullptr) {
-            // Importante: Salvamos a soma total das estrelas obtida multiplicando a média pelo total de avaliações
-            double somaEstrelas = atual->dado.getMediaEstrelas() * atual->dado.getTotalAvaliacoes();
-
+            // Utilizando getSomaEstrelas() e getAnoLancamento() oficiais da sua classe Conteudo
             arquivo << atual->dado.getNome() << ";"
                     << static_cast<int>(atual->dado.getTipo()) << ";"
                     << static_cast<int>(atual->dado.getGenero()) << ";"
                     << atual->dado.getAnoLancamento() << ";"
                     << atual->dado.getNumVisualizacoes() << ";"
-                    << somaEstrelas << ";" 
+                    << atual->dado.getSomaEstrelas() << ";" 
                     << atual->dado.getTotalAvaliacoes() << "\n";
             
             atual = atual->proximo;
@@ -315,12 +314,13 @@ void assistirAvaliar(){
 
     while (atual != nullptr) {
         if (atual->dado.getNome() == nomeBusca) {
-            cout << "\nInserindo nota de avaliacao (1.0 a 5.0): ";
-
+            // Incrementa o número de visualizações do nó na memória RAM
             atual->dado.incrementarVisualizacao();
+            
+            // Chama o fluxo de inserção de notas em loop robusto do seu Conteudo.cpp
             atual->dado.avaliarConteudo();
 
-            // Sincroniza a memória de forma persistente no arquivo de texto
+            // Sincroniza as alterações de visualização e votos gravando-as no arquivo persistente
             salvar_dados_catalogo();
 
             cout << "\nSucesso! Filme assistido e avaliado.\n";

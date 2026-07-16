@@ -4,43 +4,42 @@
 
 using namespace std;
 
-// Construtor: apenas chama o construtor da classe base (ListaDupla) para inicializar os ponteiros zerados
 RankingEstrelas::RankingEstrelas() : ListaDupla() {}
 
-// Sobrescreve o método 'inserir' para aplicar as regras de ordenação de notas e votos
 void RankingEstrelas::inserir(Conteudo c) {
-    // 1º PASSO: Varre o ranking para ver se o filme já existe. Se sim, atualiza a nota antiga
+    // 1º PASSO: Verifica se o filme já existe. Se sim, removemos o antigo para reinserir ordenado
     if (inicio != nullptr) {
         nodo2* aux = inicio;
         for (int i = 0; i < tamanho; i++) {
             if (aux->dado.getNome() == c.getNome()) {
-                aux->dado = c; // Sobrescreve os dados antigos
-                
-                // Se o filme atualizado não for a cabeça do ranking, desconecta temporariamente
-                // o nó da corrente para o algoritmo achar o novo lugar correto dele
-                if (tamanho > 1 && aux != inicio) {
-                    aux->ant->prox = aux->prox;
-                    aux->prox->ant = aux->ant;
-                    tamanho--;
-                    break;
+                // Se for o único nó da lista
+                if (tamanho == 1) {
+                    inicio->dado = c;
+                    atual = inicio;
+                    return;
                 }
-                
-                // Caso a nota nova seja absurdamente boa, garante que ele vire o Top #1 (rotaciona a cabeça)
-                while (inicio != inicio->prox && inicio->prox->dado.getMediaEstrelas() > inicio->dado.getMediaEstrelas()) {
+
+                // Se for a cabeça da lista (com mais nós nela)
+                if (aux == inicio) {
                     inicio = inicio->prox;
                 }
-                atual = inicio; // Sincroniza o ponteiro de navegação
-                return;
+
+                // Desconecta o nó antigo
+                aux->ant->prox = aux->prox;
+                aux->prox->ant = aux->ant;
+                
+                delete aux; // Deleta para evitar vazamento de memória
+                tamanho--;
+                break; // Agora o break sai do loop para que o 2º passo o insira ordenadamente
             }
             aux = aux->prox;
         }
     }
 
-    // 2º PASSO: Se o filme é novo no ranking, cria um novo nó na memória heap
+    // 2º PASSO: Cria o nó (seja novo ou readequando a posição de um atualizado)
     nodo2* novoNodo = new nodo2();
     novoNodo->dado = c;
 
-    // Se o ranking estiver completamente zerado, o nó aponta para ele mesmo fechando o círculo
     if (inicio == nullptr) {
         inicio = novoNodo;
         inicio->prox = inicio;
@@ -50,30 +49,27 @@ void RankingEstrelas::inserir(Conteudo c) {
         return;
     }
 
-    // Regra de Ordenação: Maior nota ganha. Se empatar em estrelas, quem tem mais votos fica na frente.
+    // Regra de Ordenação
     bool eMaiorOuIgual = (novoNodo->dado.getMediaEstrelas() > inicio->dado.getMediaEstrelas()) || 
                          (novoNodo->dado.getMediaEstrelas() == inicio->dado.getMediaEstrelas() && 
                           novoNodo->dado.getTotalAvaliacoes() >= inicio->dado.getTotalAvaliacoes());
 
-    // Se o novo conteúdo for melhor que o atual Top #1, assume a cabeça do ranking
     if (eMaiorOuIgual) {
         nodo2* ultimo = inicio->ant;
         novoNodo->prox = inicio;
         novoNodo->ant = ultimo;
         inicio->ant = novoNodo;
         ultimo->prox = novoNodo;
-        inicio = novoNodo; // Nova liderança!
+        inicio = novoNodo; 
     } else {
-        // Senão, varre a lista para encaixar ele de forma ordenada no meio ou final
         nodo2* aux = inicio;
         while (aux->prox != inicio) {
             bool proximoEMelhor = (aux->prox->dado.getMediaEstrelas() > novoNodo->dado.getMediaEstrelas()) ||
                                   (aux->prox->dado.getMediaEstrelas() == novoNodo->dado.getMediaEstrelas() && 
                                    aux->prox->dado.getTotalAvaliacoes() > novoNodo->dado.getTotalAvaliacoes());
-            if (!proximoEMelhor) break; // Achou o lugar!
+            if (!proximoEMelhor) break;
             aux = aux->prox;
         }
-        // Faz a "costura" dos ponteiros duplos entre o 'aux' e o próximo
         novoNodo->prox = aux->prox;
         novoNodo->ant = aux;
         aux->prox->ant = novoNodo;
@@ -81,25 +77,21 @@ void RankingEstrelas::inserir(Conteudo c) {
     }
     tamanho++;
 
-    // Se passou do limite de itens configurados para o TOP de notas, joga o pior fora
     if (tamanho > LIMITE_RANKING_NOTAS) {
-        removerUltimo(); // Método herdado diretamente da classe mãe ListaDupla!
+        removerUltimo(); 
     }
-    atual = inicio; // Sempre reseta o ponteiro de exibição no primeiro colocado
+    atual = inicio; 
 }
 
-// Imprime a tela do carrossel do ranking de notas
 void RankingEstrelas::imprimirCarrossel(nodo2*& noAtual, char direcao) const {
     if (inicio == nullptr) {
         cout << "Ranking de avaliacoes vazio." << endl;
         return;
     }
 
-    // Começa exibindo o Top #1 se estiver abrindo a tela agora
     if (noAtual == nullptr) {
         noAtual = inicio;
     } else {
-        // Navega de acordo com a tecla que o usuário digitou
         if (direcao == 'D' || direcao == 'd') {
             noAtual = noAtual->prox;
         } else if (direcao == 'E' || direcao == 'e') {
@@ -107,7 +99,6 @@ void RankingEstrelas::imprimirCarrossel(nodo2*& noAtual, char direcao) const {
         }
     }
 
-    // Descobre numericamente qual a colocação real (#) do nó atual na lista
     int posicao = 1;
     nodo2* buscaPosicao = inicio;
     while (buscaPosicao != noAtual) {
@@ -115,7 +106,6 @@ void RankingEstrelas::imprimirCarrossel(nodo2*& noAtual, char direcao) const {
         buscaPosicao = buscaPosicao->prox;
     }
 
-    // Imprime os metadados bonitinhos na tela
     cout << "=== CRITICA E SUCESSO (TOP " << LIMITE_RANKING_NOTAS << " MELHORES NOTAS) ===" << endl;
     cout << "Posicao dos Criticos: #" << posicao << endl;
     cout << "Nome: " << noAtual->dado.getNome() << endl;
